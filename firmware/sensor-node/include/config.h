@@ -24,12 +24,14 @@ constexpr uint8_t ADC_SAMPLES = 30;
 constexpr uint8_t ADC_TRIM = 10;  // samples dropped at each end before averaging
 
 // pH: two-segment calibration (buffers 4.01, 6.86, 9.18) and weight of the newest value.
+// Measured on 28 Nov 2026 at a solution temperature of about 28.1 C (400 samples per buffer).
+// A calibration belongs to one probe and one module: redo it if either is replaced.
 constexpr float PH_BUFFER_ACID = 4.01f;
 constexpr float PH_BUFFER_NEUTRAL = 6.86f;
 constexpr float PH_BUFFER_BASE = 9.18f;
-constexpr float PH_VOLTS_ACID = 3.1832f;
-constexpr float PH_VOLTS_NEUTRAL = 2.4780f;
-constexpr float PH_VOLTS_BASE = 2.0837f;
+constexpr float PH_VOLTS_ACID = 3.0699f;
+constexpr float PH_VOLTS_NEUTRAL = 2.4374f;
+constexpr float PH_VOLTS_BASE = 2.0620f;
 constexpr float PH_SMOOTHING = 0.40f;
 
 // TDS: kValue fitted to a TDS pen reading 880 ppm (0.5 scale). EC (mS/cm) = ppm / 500.

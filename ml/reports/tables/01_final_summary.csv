@@ -1,5 +1,5 @@
-label,berkas,lolos_qc,foto_sumber,foto_sumber_lolos_qc
-normal,112,112,72,72
-n_deficiency,92,92,20,20
-fe_deficiency,176,176,44,44
-total,380,380,136,136
+,citra_ok,citra_dibuang,foto_sumber_valid
+Normal,139.0,1.0,97.0
+Defisiensi N,97.0,0.0,25.0
+Defisiensi Fe,176.0,0.0,44.0
+Foto primer lolos QC,40.0,0.0,

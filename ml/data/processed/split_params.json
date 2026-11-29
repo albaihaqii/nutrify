@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-19T14:01:34",
-  "features_sha1": "b99f19dd22302bf9ad372c6e7e9a7276e28d11f3",
+  "created_at": "2026-11-29T09:29:59",
+  "features_sha1": "dd7c4fe1186bedc5a92778fae85010e0eddf0982",
   "sklearn": "1.5.2",
   "strategy": "holdout",
   "seed": 42,
@@ -13,45 +13,45 @@
   ],
   "min_groups_per_class": 15,
   "min_test_groups_per_class": 3,
-  "chosen_holdout_fold": 1,
-  "holdout_deviation_D_k": 0.0474,
+  "chosen_holdout_fold": 3,
+  "holdout_deviation_D_k": 0.0461,
   "groups_per_class": {
-    "normal": 72,
-    "n_deficiency": 20,
+    "normal": 97,
+    "n_deficiency": 25,
     "fe_deficiency": 44
   },
   "partition_counts": {
     "train": {
       "normal": {
-        "files": 92,
-        "groups": 57
+        "files": 109,
+        "groups": 79
       },
       "n_deficiency": {
-        "files": 70,
-        "groups": 16
+        "files": 72,
+        "groups": 19
       },
       "fe_deficiency": {
-        "files": 142,
-        "groups": 35
+        "files": 128,
+        "groups": 31
       }
     },
     "test": {
       "normal": {
-        "files": 20,
-        "groups": 15
+        "files": 30,
+        "groups": 18
       },
       "n_deficiency": {
-        "files": 22,
-        "groups": 4
+        "files": 25,
+        "groups": 6
       },
       "fe_deficiency": {
-        "files": 34,
-        "groups": 9
+        "files": 48,
+        "groups": 13
       }
     },
     "external": {
       "normal": {
-        "files": 8,
+        "files": 40,
         "groups": 1
       },
       "n_deficiency": {
@@ -64,9 +64,9 @@
       }
     }
   },
-  "reference_distance_d_ref": 0.1009,
-  "test_below_reference_share": 0.0789,
-  "ks_statistic": 0.1217,
-  "ks_pvalue": 0.314,
+  "reference_distance_d_ref": 0.1187,
+  "test_below_reference_share": 0.0874,
+  "ks_statistic": 0.0841,
+  "ks_pvalue": 0.6304,
   "identical_files_across_groups": 0
 }

@@ -17,12 +17,14 @@ fe_deficiency,3586,2866,1
 fe_deficiency,3614,3118,1
 fe_deficiency,3888,2981,1
 fe_deficiency,4205,3240,1
-n_deficiency,640,640,88
+n_deficiency,640,640,93
 n_deficiency,2822,2822,1
 n_deficiency,3067,2801,1
 n_deficiency,4018,3154,1
 n_deficiency,4608,3031,1
-normal,640,640,48
+normal,640,640,73
+normal,2592,5184,3
+normal,966,966,1
 normal,1555,2074,1
 normal,1814,2592,1
 normal,2030,2462,1
@@ -39,7 +41,6 @@ normal,2592,2088,1
 normal,2592,2599,1
 normal,2592,3614,1
 normal,2592,3960,1
-normal,2592,5184,1
 normal,2621,2506,1
 normal,2635,2534,1
 normal,2722,2275,1
@@ -87,5 +88,6 @@ normal,4378,2592,1
 normal,4507,3240,1
 normal,4608,2592,1
 normal,4896,2218,1
-primary,720,779,6
-primary,779,720,2
+primary,640,640,36
+primary,224,224,3
+primary,720,779,1

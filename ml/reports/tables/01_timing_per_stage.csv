@@ -1,10 +1,10 @@
 ,rata-rata (ms),simpangan baku (ms),median (ms),persentil 95 (ms)
-baca berkas,10.589,17.833,2.801,53.331
-1 resize,3.858,6.154,1.051,20.332
-2 gaussian blur,0.201,0.046,0.194,0.283
-3 konversi CIELAB,0.343,0.081,0.324,0.514
-4 threshold Otsu,0.455,0.164,0.403,0.822
-5 morfologi,0.8,0.222,0.741,1.082
-6-7 masking + kontur,0.503,0.172,0.446,0.846
-8 ekstraksi warna,1.774,0.276,1.731,2.241
-total (tanpa baca berkas),7.935,6.155,5.222,23.797
+baca berkas,15.389,22.691,2.703,59.34
+1 resize,5.424,7.605,1.076,21.523
+2 gaussian blur,0.191,0.041,0.183,0.268
+3 konversi CIELAB,0.315,0.08,0.312,0.443
+4 threshold Otsu,0.436,0.129,0.385,0.724
+5 morfologi,0.823,0.167,0.794,1.124
+6-7 masking dan kontur,0.537,0.197,0.468,0.914
+8 ekstraksi warna,2.583,0.505,2.492,3.695
+total (tanpa baca berkas),10.309,7.694,6.263,27.059

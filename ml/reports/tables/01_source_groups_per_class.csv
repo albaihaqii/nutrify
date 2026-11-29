@@ -1,5 +1,5 @@
-label,berkas,foto_sumber_unik,berkas_per_foto_rata2,berkas_per_foto_median,berkas_per_foto_maks
-normal,112.0,72.0,1.56,1.0,6.0
-n_deficiency,92.0,20.0,4.6,6.0,6.0
-fe_deficiency,176.0,44.0,4.0,6.0,6.0
-total,380.0,136.0,2.79,6.0,6.0
+label,berkas,foto_sumber_unik,berkas_per_foto_rata2
+normal,140.0,98.0,1.43
+n_deficiency,97.0,25.0,3.88
+fe_deficiency,176.0,44.0,4.0
+total,413.0,167.0,2.47

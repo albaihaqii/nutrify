@@ -1,12 +1,12 @@
 item,nilai
 Strategi,holdout
-Lipatan uji terpilih,1
-Berkas latih,304
-Berkas uji,76
-Berkas eksternal (primer),8
-Foto sumber latih,108
-Foto sumber uji,28
+Lipatan uji terpilih,3
+Berkas latih,309
+Berkas uji,103
+Berkas eksternal (primer),40
+Foto sumber latih,129
+Foto sumber uji,37
 Irisan foto sumber latih dan uji,0
-"Proporsi uji <= d_ref (harapan sekitar 0,05)",0.0789
-p-value KS uji ke latih vs latih ke foto sumber lain,0.314
+"Proporsi uji <= d_ref (harapan sekitar 0,05)",0.0874
+p-value KS uji ke latih vs latih ke foto sumber lain,0.6304
 Berkas identik lintas foto sumber,0

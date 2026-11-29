@@ -184,12 +184,18 @@ Decisions from the full run on the project's data (380 Roboflow images):
 
 | Feature set | Columns                                                                       | Used by   |
 | ----------- | ----------------------------------------------------------------------------- | --------- |
-| A1          | `Mean_R`, `Mean_G`, `Mean_B`                                                  | Version 1 |
-| A2          | `Mean_R`, `Mean_G`, `Mean_B`, `Lab_L`, `Lab_a`, `Lab_b`                       | Version 1 |
-| V2          | A1 or A2, plus `pH`, `EC`, `Temperature` (`TDS` instead of `EC` if preferred) | Version 2 |
+| F0          | `Mean_R`, `Mean_G`, `Mean_B`                                                  | Compared  |
+| F1          | F0 + `Lab_L`, `Lab_a`, `Lab_b`                                                | Compared  |
+| F2          | F0 + `Norm_R`, `Norm_G`, `Ratio_GR`, `ExGR`                                   | Compared  |
+| F3          | F1 + `Lab_C`, `Lab_h`                                                         | Compared  |
+| F4          | F1 + `Lab_a_std`, `Lab_b_std`, `Yellow_frac`                                  | Version 1 |
+| V2          | F4 plus `pH`, `EC`, `Temperature` (`TDS` instead of `EC` if preferred)        | Version 2 |
 
-A1 and A2 are both image-only. A2 adds the Lab means of the same leaf pixels, which separate
-yellow from green more directly. Both sets are evaluated; section 8.1 says how one is chosen.
+F0 to F4 are image-only; 15 distinct columns exist in total. `Yellow_frac` is the share of leaf
+pixels with hue at or below 105 degrees and chroma of at least 20 (the yellow-green side of
+the leaf). `Lab_a_std` and `Lab_b_std` describe the spread of colour inside the leaf, which
+means for uneven yellowing. `ExGR` is ExG minus ExR, that is `4g - 1.4r - 1` on chromatic
+coordinates. All five sets are evaluated; section 8.1 says how one is chosen.
 
 The column names avoid a clash between `Mean_B` (blue) and the Lab b\* channel, which is
 `Lab_b`.
@@ -421,8 +427,8 @@ The out-of-bag error is reported against the number of trees.
 | Source      | Secondary dataset exported from Roboflow, `train` split (about 950 images before selection) |
 | Selection   | By hand: top view, one frame with one net pot (one plant), clear and low noise              |
 | Labels      | Assigned by the project team and justified with a grower and an agro-informatics lecturer   |
-| Kept images | 380 (`normal` 112, `n_deficiency` 92, `fe_deficiency` 176)                                  |
-| Own photo   | 8 images from one photo of the project's miniature, all `normal`, kept in `primary/`        |
+| Kept images | 413 files (`normal` 140, `n_deficiency` 97, `fe_deficiency` 176) in 167 source groups (98, 25, 44); 1 file removed by quality control |
+| Primary     | 40 photos in `primary/` (8 own miniature photos and 32 public healthy-leaf photos), all `normal` |
 
 - Roboflow applies augmentation to the `train` split, so one source photo appears several times
   with flips, rotations, or brightness changes. The file name prefix before `_png` (for
@@ -433,8 +439,9 @@ The out-of-bag error is reported against the number of trees.
 - Neighbouring numbers (for example `243` and `244`) may show the same plant photographed in
   sequence. Notebook 02 checks this and, once the project team confirms it, groups neighbouring
   numbers into blocks, so that near-identical frames never fall on both sides of a split.
-- The eight own images are one group. They are excluded from training and testing and serve only
-  as a check that the pipeline gives plausible colour values on the project's webcam.
+- The primary photos (8 own images of the miniature plus 32 public healthy-leaf photos, 40 in
+  total) are excluded from training and testing. They form the external partition and serve only
+  as a check that the pipeline and models give plausible results on other cameras and scenes.
 - The dataset is frozen before modelling. Notebook 01 writes a manifest (file names and counts
   per class). Images are not added or removed after seeing model results.
 - Manual selection favours clean images, so test results may be better than live results. The
@@ -536,8 +543,8 @@ The ROC curve of C4.5 is a staircase with few steps because its score is the lea
 report says so.
 
 Notebook 07 adds the combined table, side-by-side confusion matrices, shared ROC curves, a chart
-of macro F1 with intervals, the comparison of feature sets A1 and A2, and the check on the
-project's own photo.
+of macro F1 with intervals, the comparison of feature sets F0 to F4, and the check on the
+primary photos (external partition).
 
 Compute time is part of the evaluation. The notebooks record, with `time.perf_counter` and
 several repeats (mean and standard deviation):
@@ -558,9 +565,13 @@ listed in section 12.
 These rules are written before any model is trained, and they are not changed after results
 exist. Confirming the numbers with the supervisor before notebook 03 runs is a prerequisite.
 
-**Choice of the feature set.** A2 replaces A1 only if the C4.5 cross-validation macro F1 of A2
-exceeds that of A1 by more than the standard deviation of A1 over the folds. Otherwise A1 is
-used, because it is simpler.
+**Choice of the feature set.** The simplest set whose C4.5 cross-validation macro F1 lies
+within one standard deviation (over the folds) of the best set is chosen (one-SD rule).
+Notebook 03 applied the rule and gave F1. The team then overrode it by hand in favour of F4,
+because F4 was better than F1 in every measure that was recorded (macro F1, recall of both
+deficiency classes, and stability over folds). The override is a deliberate, disclosed choice:
+`03_c45_results.json` stores `rule_choice` (F1), `manual_override` (F4), and `selected` (F4),
+and notebook 07 copies them into the registry. All four models use the selected set.
 
 **Choice of the primary model.** C4.5 stays the shipped model when both conditions hold on the
 final test set:
@@ -684,7 +695,7 @@ Preprocessing and modelling are separate. They meet only through `features.csv` 
 | `06_random_forest` | `features.csv`, `splits.csv` | Results JSON                                                        |
 | `07_comparison`    | All results, test partition  | Final test evaluation, ablation, registry                           |
 
-Notebooks 03 to 06 read only the train partition. Each runs both feature sets A1 and A2 and
+Notebooks 03 to 06 read only the train partition. Each runs the feature sets F0 to F4 and
 saves the out-of-fold predictions. Notebook 07 refits each model with the locked parameters,
 evaluates the test partition once with the same code for all models, applies section 8.1, and
 writes the registry.

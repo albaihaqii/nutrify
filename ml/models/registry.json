@@ -1,16 +1,22 @@
 {
-  "active_version": "c45-0.1.0",
+  "active_version": "c45-0.2.0",
   "models": [
     {
-      "version": "c45-0.1.0",
+      "version": "c45-0.2.0",
       "algorithm": "c45",
       "role": "primary",
-      "trained_at": "2026-11-21T18:42:41",
-      "artifact": "c45-0.1.0.json",
+      "trained_at": "2026-11-29T11:48:35",
+      "artifact": "c45-0.2.0.json",
       "features": [
         "Mean_R",
         "Mean_G",
-        "Mean_B"
+        "Mean_B",
+        "Lab_L",
+        "Lab_a",
+        "Lab_b",
+        "Lab_a_std",
+        "Lab_b_std",
+        "Yellow_frac"
       ],
       "classes": [
         "normal",
@@ -36,64 +42,73 @@
           ]
         },
         "min_leaf_area_ratio": 0.02,
-        "max_leaf_area_ratio": 0.825
+        "max_leaf_area_ratio": 0.8411,
+        "yellow_hue_max": 105.0,
+        "yellow_min_chroma": 20.0
       },
       "dataset": {
-        "origin": "roboflow",
-        "rows": 304,
-        "source_groups": 108,
-        "test_rows": 76,
-        "test_source_groups": 28,
+        "origin": "roboflow (latih dan uji), foto primer (eksternal)",
+        "external_rows": 40,
+        "rows": 309,
+        "source_groups": 129,
+        "test_rows": 103,
+        "test_source_groups": 37,
         "seed": 42
       },
       "compute": {
         "cpu": "Intel Core i5-12450HX, 2.40 GHz",
-        "train_seconds": 0.004930610000064917,
-        "predict_ms_per_sample": 0.0008558552622162097
+        "train_seconds": 0.015059465000376804,
+        "predict_ms_per_sample": 0.0007587055051036203
       },
       "metrics": {
-        "accuracy": 0.7236842105263158,
-        "macro_f1": 0.7034909789687199,
+        "accuracy": 0.6990291262135923,
+        "macro_f1": 0.7058974841583537,
         "per_class": {
           "normal": {
-            "precision": 1.0,
-            "recall": 0.45,
-            "f1": 0.6206896551724138
+            "precision": 0.6666666666666666,
+            "recall": 0.8666666666666667,
+            "f1": 0.7536231884057971
           },
           "n_deficiency": {
-            "precision": 0.875,
-            "recall": 0.6363636363636364,
-            "f1": 0.7368421052631579
+            "precision": 0.6571428571428571,
+            "recall": 0.92,
+            "f1": 0.7666666666666667
           },
           "fe_deficiency": {
-            "precision": 0.6274509803921569,
-            "recall": 0.9411764705882353,
-            "f1": 0.7529411764705882
+            "precision": 0.7931034482758621,
+            "recall": 0.4791666666666667,
+            "f1": 0.5974025974025974
           }
         }
       },
       "parameters": {
-        "max_depth": 3,
-        "min_samples_leaf": 10,
+        "max_depth": 4,
+        "min_samples_leaf": 5,
         "confidence_factor": 0.4
       },
-      "feature_set": "A1",
-      "cv_macro_f1": 0.6987996345351546,
+      "feature_set": "F4",
+      "cv_macro_f1": 0.7755743852627004,
       "libraries": {
         "scikit_learn": "1.5.2",
         "numpy": "1.26.4"
       }
     },
     {
-      "version": "svm-0.1.0",
+      "version": "svm-0.2.0",
       "algorithm": "svm",
       "role": "comparator",
-      "trained_at": "2026-11-21T18:42:41",
-      "artifact": "svm-0.1.0.joblib",
+      "trained_at": "2026-11-29T11:48:35",
+      "artifact": "svm-0.2.0.joblib",
       "features": [
         "Mean_R",
         "Mean_G",
-        "Mean_B"
+        "Mean_B",
+        "Lab_L",
+        "Lab_a",
+        "Lab_b",
+        "Lab_a_std",
+        "Lab_b_std",
+        "Yellow_frac"
       ],
       "classes": [
         "normal",
@@ -119,64 +134,73 @@
           ]
         },
         "min_leaf_area_ratio": 0.02,
-        "max_leaf_area_ratio": 0.825
+        "max_leaf_area_ratio": 0.8411,
+        "yellow_hue_max": 105.0,
+        "yellow_min_chroma": 20.0
       },
       "dataset": {
-        "origin": "roboflow",
-        "rows": 304,
-        "source_groups": 108,
-        "test_rows": 76,
-        "test_source_groups": 28,
+        "origin": "roboflow (latih dan uji), foto primer (eksternal)",
+        "external_rows": 40,
+        "rows": 309,
+        "source_groups": 129,
+        "test_rows": 103,
+        "test_source_groups": 37,
         "seed": 42
       },
       "compute": {
         "cpu": "Intel Core i5-12450HX, 2.40 GHz",
-        "train_seconds": 0.0052446099998633144,
-        "predict_ms_per_sample": 0.11199914473656081
+        "train_seconds": 0.006681020000178251,
+        "predict_ms_per_sample": 0.4997867313918166
       },
       "metrics": {
-        "accuracy": 0.8421052631578947,
-        "macro_f1": 0.8431311236189285,
+        "accuracy": 0.7669902912621359,
+        "macro_f1": 0.7734118066702337,
         "per_class": {
           "normal": {
-            "precision": 0.9047619047619048,
-            "recall": 0.95,
-            "f1": 0.926829268292683
+            "precision": 0.6222222222222222,
+            "recall": 0.9333333333333333,
+            "f1": 0.7466666666666667
           },
           "n_deficiency": {
-            "precision": 0.8823529411764706,
-            "recall": 0.6818181818181818,
-            "f1": 0.7692307692307693
+            "precision": 1.0,
+            "recall": 0.68,
+            "f1": 0.8095238095238095
           },
           "fe_deficiency": {
-            "precision": 0.7894736842105263,
-            "recall": 0.8823529411764706,
-            "f1": 0.8333333333333334
+            "precision": 0.8292682926829268,
+            "recall": 0.7083333333333334,
+            "f1": 0.7640449438202247
           }
         }
       },
       "parameters": {
-        "kernel": "rbf",
-        "C": 100,
+        "kernel": "poly",
+        "C": 0.1,
         "gamma": 0.1
       },
-      "feature_set": "A1",
-      "cv_macro_f1": 0.7622661610858945,
+      "feature_set": "F4",
+      "cv_macro_f1": 0.8191181700004387,
       "libraries": {
         "scikit_learn": "1.5.2",
         "numpy": "1.26.4"
       }
     },
     {
-      "version": "naive-bayes-0.1.0",
+      "version": "naive-bayes-0.2.0",
       "algorithm": "naive-bayes",
       "role": "comparator",
-      "trained_at": "2026-11-21T18:42:41",
-      "artifact": "naive-bayes-0.1.0.joblib",
+      "trained_at": "2026-11-29T11:48:35",
+      "artifact": "naive-bayes-0.2.0.joblib",
       "features": [
         "Mean_R",
         "Mean_G",
-        "Mean_B"
+        "Mean_B",
+        "Lab_L",
+        "Lab_a",
+        "Lab_b",
+        "Lab_a_std",
+        "Lab_b_std",
+        "Yellow_frac"
       ],
       "classes": [
         "normal",
@@ -202,62 +226,71 @@
           ]
         },
         "min_leaf_area_ratio": 0.02,
-        "max_leaf_area_ratio": 0.825
+        "max_leaf_area_ratio": 0.8411,
+        "yellow_hue_max": 105.0,
+        "yellow_min_chroma": 20.0
       },
       "dataset": {
-        "origin": "roboflow",
-        "rows": 304,
-        "source_groups": 108,
-        "test_rows": 76,
-        "test_source_groups": 28,
+        "origin": "roboflow (latih dan uji), foto primer (eksternal)",
+        "external_rows": 40,
+        "rows": 309,
+        "source_groups": 129,
+        "test_rows": 103,
+        "test_source_groups": 37,
         "seed": 42
       },
       "compute": {
         "cpu": "Intel Core i5-12450HX, 2.40 GHz",
-        "train_seconds": 0.0017688600001747544,
-        "predict_ms_per_sample": 0.07185190789390329
+        "train_seconds": 0.0015731800001958618,
+        "predict_ms_per_sample": 0.08462174757139632
       },
       "metrics": {
-        "accuracy": 0.631578947368421,
-        "macro_f1": 0.6363070797561279,
+        "accuracy": 0.7184466019417476,
+        "macro_f1": 0.7217553688141924,
         "per_class": {
           "normal": {
-            "precision": 0.5925925925925926,
-            "recall": 0.8,
-            "f1": 0.6808510638297872
+            "precision": 0.625,
+            "recall": 0.8333333333333334,
+            "f1": 0.7142857142857143
           },
           "n_deficiency": {
-            "precision": 0.6153846153846154,
-            "recall": 0.7272727272727273,
-            "f1": 0.6666666666666666
+            "precision": 0.7307692307692307,
+            "recall": 0.76,
+            "f1": 0.7450980392156863
           },
           "fe_deficiency": {
-            "precision": 0.6956521739130435,
-            "recall": 0.47058823529411764,
-            "f1": 0.5614035087719298
+            "precision": 0.8108108108108109,
+            "recall": 0.625,
+            "f1": 0.7058823529411765
           }
         }
       },
       "parameters": {
-        "var_smoothing": 0.001
+        "var_smoothing": 1e-07
       },
-      "feature_set": "A1",
-      "cv_macro_f1": 0.5960068438297293,
+      "feature_set": "F4",
+      "cv_macro_f1": 0.7663409143451309,
       "libraries": {
         "scikit_learn": "1.5.2",
         "numpy": "1.26.4"
       }
     },
     {
-      "version": "random-forest-0.1.0",
+      "version": "random-forest-0.2.0",
       "algorithm": "random-forest",
       "role": "comparator",
-      "trained_at": "2026-11-21T18:42:41",
-      "artifact": "random-forest-0.1.0.joblib",
+      "trained_at": "2026-11-29T11:48:35",
+      "artifact": "random-forest-0.2.0.joblib",
       "features": [
         "Mean_R",
         "Mean_G",
-        "Mean_B"
+        "Mean_B",
+        "Lab_L",
+        "Lab_a",
+        "Lab_b",
+        "Lab_a_std",
+        "Lab_b_std",
+        "Yellow_frac"
       ],
       "classes": [
         "normal",
@@ -283,49 +316,52 @@
           ]
         },
         "min_leaf_area_ratio": 0.02,
-        "max_leaf_area_ratio": 0.825
+        "max_leaf_area_ratio": 0.8411,
+        "yellow_hue_max": 105.0,
+        "yellow_min_chroma": 20.0
       },
       "dataset": {
-        "origin": "roboflow",
-        "rows": 304,
-        "source_groups": 108,
-        "test_rows": 76,
-        "test_source_groups": 28,
+        "origin": "roboflow (latih dan uji), foto primer (eksternal)",
+        "external_rows": 40,
+        "rows": 309,
+        "source_groups": 129,
+        "test_rows": 103,
+        "test_source_groups": 37,
         "seed": 42
       },
       "compute": {
         "cpu": "Intel Core i5-12450HX, 2.40 GHz",
-        "train_seconds": 0.393902849999904,
-        "predict_ms_per_sample": 8.367207499999328
+        "train_seconds": 0.26238640000010494,
+        "predict_ms_per_sample": 4.826393268610996
       },
       "metrics": {
-        "accuracy": 0.8157894736842105,
-        "macro_f1": 0.8156288156288157,
+        "accuracy": 0.7766990291262136,
+        "macro_f1": 0.7840707880583128,
         "per_class": {
           "normal": {
-            "precision": 1.0,
-            "recall": 0.75,
-            "f1": 0.8571428571428571
+            "precision": 0.6341463414634146,
+            "recall": 0.8666666666666667,
+            "f1": 0.7323943661971831
           },
           "n_deficiency": {
-            "precision": 0.8823529411764706,
-            "recall": 0.6818181818181818,
-            "f1": 0.7692307692307693
+            "precision": 1.0,
+            "recall": 0.72,
+            "f1": 0.8372093023255814
           },
           "fe_deficiency": {
-            "precision": 0.7272727272727273,
-            "recall": 0.9411764705882353,
-            "f1": 0.8205128205128205
+            "precision": 0.8181818181818182,
+            "recall": 0.75,
+            "f1": 0.782608695652174
           }
         }
       },
       "parameters": {
-        "n_estimators": 500,
+        "n_estimators": 300,
         "max_depth": 5,
-        "min_samples_leaf": 2
+        "min_samples_leaf": 1
       },
-      "feature_set": "A1",
-      "cv_macro_f1": 0.7224532040119526,
+      "feature_set": "F4",
+      "cv_macro_f1": 0.8028409503878792,
       "libraries": {
         "scikit_learn": "1.5.2",
         "numpy": "1.26.4"
@@ -337,8 +373,13 @@
     "macro_f1_margin": 0.05,
     "min_deficiency_recall": 0.7,
     "thresholds_confirmed_with_supervisor": false,
-    "best_model_by_test_macro_f1": "SVM",
-    "gap_to_best": 0.1396,
+    "best_model_by_test_macro_f1": "Random Forest",
+    "gap_to_best": 0.0782,
     "all_conditions_met": false
+  },
+  "feature_set_decision": {
+    "selected": "F4",
+    "rule_choice": "F1",
+    "manual_override": "F4"
   }
 }

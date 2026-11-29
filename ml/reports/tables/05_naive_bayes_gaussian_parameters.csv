@@ -1,5 +1,5 @@
-,mean (mu),mean (mu),mean (mu),varians (sigma^2),varians (sigma^2),varians (sigma^2)
-,Mean_R,Mean_G,Mean_B,Mean_R,Mean_G,Mean_B
-Normal,100.209,128.272,54.674,525.468,512.492,414.581
-Defisiensi N,175.95,175.363,68.764,834.988,483.687,724.288
-Defisiensi Fe,121.785,139.304,65.687,528.807,489.77,572.272
+,mean (mu),mean (mu),mean (mu),mean (mu),mean (mu),mean (mu),mean (mu),mean (mu),mean (mu),varians (sigma^2),varians (sigma^2),varians (sigma^2),varians (sigma^2),varians (sigma^2),varians (sigma^2),varians (sigma^2),varians (sigma^2),varians (sigma^2)
+,Mean_R,Mean_G,Mean_B,Lab_L,Lab_a,Lab_b,Lab_a_std,Lab_b_std,Yellow_frac,Mean_R,Mean_G,Mean_B,Lab_L,Lab_a,Lab_b,Lab_a_std,Lab_b_std,Yellow_frac
+Normal,102.386,129.409,52.496,50.43,-22.093,36.894,3.915,6.411,0.007,351.431,416.89,369.787,59.499,14.844,52.225,2.375,2.109,0.001
+Defisiensi N,169.324,168.643,66.081,67.194,-12.696,50.225,3.308,8.925,0.521,842.025,704.418,737.657,98.437,29.112,72.656,1.427,2.456,0.127
+Defisiensi Fe,123.711,140.586,67.326,55.532,-17.502,36.137,4.719,6.602,0.027,512.715,462.304,548.178,68.815,13.003,34.43,8.304,1.97,0.002

@@ -1,4 +1,10 @@
 feature,importance_mean,importance_sd
-Mean_R,0.1615,0.0786
-Mean_G,0.018,0.0258
-Mean_B,-0.0065,0.0303
+Mean_R,0.0172,0.0243
+Mean_G,-0.0133,0.0193
+Mean_B,0.0189,0.0114
+Lab_L,-0.0132,0.0219
+Lab_a,0.0559,0.0317
+Lab_b,0.0265,0.0243
+Lab_a_std,0.0495,0.0397
+Lab_b_std,0.0016,0.0075
+Yellow_frac,0.1675,0.0843

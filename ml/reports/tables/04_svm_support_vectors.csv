@@ -1,4 +1,4 @@
 kernel,C,gamma,SV Normal,SV Defisiensi N,SV Defisiensi Fe,SV total,porsi dari data latih
-Linear,1,,60,20,116,196,0.6447
-RBF,100,0.1,47,17,96,160,0.5263
-Polinomial (derajat 3),1,1.0,50,18,95,163,0.5362
+Linear,0.1,,68,15,95,178,0.5761
+RBF,1.0,0.1,70,26,92,188,0.6084
+Polinomial (derajat 3),0.1,0.1,75,20,101,196,0.6343

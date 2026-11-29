@@ -1,7 +1,7 @@
 ,precision,recall,f1,support
-Normal,0.6758,0.7174,0.696,276.0
-Defisiensi N,0.899,0.8476,0.8725,210.0
-Defisiensi Fe,0.7458,0.7371,0.7414,426.0
-Rata-rata makro,0.7735,0.7674,0.77,912.0
-Rata-rata berbobot,0.7599,0.7566,0.7579,912.0
-Akurasi,,,0.7566,912.0
+Normal,0.7374,0.8073,0.7708,327.0
+Defisiensi N,0.9847,0.8935,0.9369,216.0
+Defisiensi Fe,0.7775,0.7552,0.7662,384.0
+Rata-rata makro,0.8332,0.8187,0.8246,927.0
+Rata-rata berbobot,0.8116,0.8058,0.8076,927.0
+Akurasi,,,0.8058,927.0

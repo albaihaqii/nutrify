@@ -1,9 +1,9 @@
 item,nilai
-Himpunan fitur,A1
-Parameter,{'var_smoothing': 0.001}
-F1 makro validasi (rata-rata 15 lipatan),0.596
-SD F1 makro lipatan,0.0621
-Recall Normal,0.6449
-Recall Defisiensi N,0.8143
-Recall Defisiensi Fe,0.4319
-Prediksi per sampel (ms),0.0719
+Himpunan fitur,F4
+Parameter,{'var_smoothing': 1e-07}
+F1 makro validasi (rata-rata 15 lipatan),0.7663
+SD F1 makro lipatan,0.0816
+Recall Normal,0.8471
+Recall Defisiensi N,0.9213
+Recall Defisiensi Fe,0.5677
+Prediksi per sampel (ms),0.0846

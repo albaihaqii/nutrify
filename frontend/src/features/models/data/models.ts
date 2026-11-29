@@ -39,7 +39,7 @@ export const emptyReport: ModelReport = {
   confusion: null,
 }
 
-/** The colour features of version 1, as the API names them. */
+/** The colour features the pipeline can compute, as the API names them. */
 export type FeatureKey =
   | 'mean_r'
   | 'mean_g'
@@ -47,6 +47,34 @@ export type FeatureKey =
   | 'lab_l'
   | 'lab_a'
   | 'lab_b'
+  | 'norm_r'
+  | 'norm_g'
+  | 'ratio_gr'
+  | 'exgr'
+  | 'lab_c'
+  | 'lab_h'
+  | 'lab_a_std'
+  | 'lab_b_std'
+  | 'yellow_frac'
+
+/** Decimals shown per feature (same as FEATURE_DECIMALS in ml/src/preprocessing.py, capped at 2). */
+export const FEATURE_DECIMALS: Record<FeatureKey, number> = {
+  mean_r: 1,
+  mean_g: 1,
+  mean_b: 1,
+  lab_l: 1,
+  lab_a: 1,
+  lab_b: 1,
+  norm_r: 2,
+  norm_g: 2,
+  ratio_gr: 2,
+  exgr: 2,
+  lab_c: 1,
+  lab_h: 1,
+  lab_a_std: 2,
+  lab_b_std: 2,
+  yellow_frac: 2,
+}
 
 /**
  * Below this confidence the result is shown as "Perlu Dicek" instead of a class.

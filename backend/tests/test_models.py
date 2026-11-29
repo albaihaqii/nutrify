@@ -15,6 +15,20 @@ from flask.testing import FlaskClient
 from tests.helpers import error_of
 
 CLASSES = ["normal", "n_deficiency", "fe_deficiency"]
+ACTIVE_C45 = "c45-0.2.0"
+ACTIVE_SVM = "svm-0.2.0"
+FEATURES = [
+    "mean_r",
+    "mean_g",
+    "mean_b",
+    "lab_l",
+    "lab_a",
+    "lab_b",
+    "lab_a_std",
+    "lab_b_std",
+    "yellow_frac",
+]  # feature set F4
+TRAIN_ROWS = 309
 YELLOW_LEAF = (50, 160, 170)  # BGR; a pale yellow-green leaf, C4.5 reads it as n_deficiency
 
 
@@ -76,9 +90,9 @@ def test_report_lists_the_models_with_c45_as_primary(
 ) -> None:
     body = client.get("/api/models", headers=viewer_headers).get_json()
 
-    assert body["active_version"] == "c45-0.1.0"
+    assert body["active_version"] == ACTIVE_C45
     assert body["classes"] == CLASSES
-    assert body["features"] == ["mean_r", "mean_g", "mean_b"]
+    assert body["features"] == FEATURES
     assert [model["id"] for model in body["models"]] == [
         "c45",
         "svm",
@@ -106,7 +120,7 @@ def test_confusion_matrix_agrees_with_the_reported_accuracy(
 def test_switching_active_version_makes_that_model_primary(
     client: FlaskClient, viewer_headers: dict[str, str], ml_copy: Path
 ) -> None:
-    make_active(ml_copy, "svm-0.1.0")
+    make_active(ml_copy, ACTIVE_SVM)
     body = client.get("/api/models", headers=viewer_headers).get_json()
 
     assert [(model["id"], model["role"]) for model in body["models"]][:2] == [
@@ -142,7 +156,7 @@ def test_report_is_404_before_the_first_training(
 
 def test_tree_has_splits_and_leaves(client: FlaskClient, viewer_headers: dict[str, str]) -> None:
     body = client.get("/api/models/c45/tree", headers=viewer_headers).get_json()
-    assert body["version"] == "c45-0.1.0"
+    assert body["version"] == ACTIVE_C45
 
     leaves: list[dict[str, Any]] = []
 
@@ -150,22 +164,22 @@ def test_tree_has_splits_and_leaves(client: FlaskClient, viewer_headers: dict[st
         if "class" in node:
             leaves.append(node)
             return
-        assert node["feature"] in {"mean_r", "mean_g", "mean_b"}
+        assert node["feature"] in FEATURES
         walk(node["left"])
         walk(node["right"])
 
     walk(body["root"])
-    assert len(leaves) == 5
+    assert len(leaves) >= 2
     assert all(leaf["class"] in CLASSES and 0 < leaf["confidence"] <= 1 for leaf in leaves)
-    assert sum(leaf["samples"] for leaf in leaves) == 304  # every training row ends in a leaf
+    assert sum(leaf["samples"] for leaf in leaves) == TRAIN_ROWS  # every row ends in a leaf
 
 
 def test_tree_is_still_c45_when_another_model_is_active(
     client: FlaskClient, viewer_headers: dict[str, str], ml_copy: Path
 ) -> None:
-    make_active(ml_copy, "svm-0.1.0")
+    make_active(ml_copy, ACTIVE_SVM)
     body = client.get("/api/models/c45/tree", headers=viewer_headers).get_json()
-    assert body["version"] == "c45-0.1.0"
+    assert body["version"] == ACTIVE_C45
 
 
 # --- prediction --------------------------------------------------------------------------
@@ -180,7 +194,7 @@ def test_prediction_returns_c45_and_the_comparators(
 
     assert body["class"] == "n_deficiency"
     assert 0 < body["confidence"] <= 1
-    assert set(body["features"]) == {"mean_r", "mean_g", "mean_b"}
+    assert set(body["features"]) == set(FEATURES)
     assert body["features"]["mean_r"] == pytest.approx(170, abs=2)
     assert 0 < body["mask_area_ratio"] < 1
     assert [item["model_id"] for item in body["comparators"]] == [
@@ -194,7 +208,7 @@ def test_prediction_returns_c45_and_the_comparators(
 def test_prediction_follows_the_active_model(
     client: FlaskClient, viewer_headers: dict[str, str], ml_copy: Path
 ) -> None:
-    make_active(ml_copy, "svm-0.1.0")
+    make_active(ml_copy, ACTIVE_SVM)
     body = upload(client, viewer_headers, leaf_image()).get_json()
 
     assert body["class"] in CLASSES

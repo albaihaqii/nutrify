@@ -74,6 +74,38 @@ describe('toTree', () => {
 })
 
 describe('toPrediction', () => {
+  it('keeps the extra colour features of F4 in notebook order', () => {
+    const result = toPrediction({
+      class: 'fe_deficiency',
+      confidence: 0.7,
+      features: {
+        yellow_frac: 0.12,
+        lab_b_std: 4.1,
+        lab_a_std: 3.2,
+        lab_b: 30.5,
+        lab_a: -20.1,
+        lab_l: 55,
+        mean_b: 50,
+        mean_g: 150,
+        mean_r: 160,
+      },
+      mask_area_ratio: 0.3,
+      comparators: [],
+    })
+    expect(result.features.map((item) => item.key)).toEqual([
+      'mean_r',
+      'mean_g',
+      'mean_b',
+      'lab_l',
+      'lab_a',
+      'lab_b',
+      'lab_a_std',
+      'lab_b_std',
+      'yellow_frac',
+    ])
+  })
+
+
   it('renames the API fields and puts the measured colour in its natural order', () => {
     expect(
       toPrediction({

@@ -12,6 +12,7 @@ from flask.testing import FlaskClient
 
 from app.models import Device
 from app.schemas.camera import CameraAnalysis
+from app.services import model_registry as registry_service
 from app.services import prediction
 from app.services.prediction import Prediction
 from app.services.settings_defaults import DEFAULT_ROI_CONFIG, DEFAULT_SETTINGS
@@ -22,6 +23,17 @@ from app.services.vision.result_store import RESULT_FILE, ResultStore
 from app.services.vision.stabilizer import Stabilizer
 
 CLASSES = {"normal", "n_deficiency", "fe_deficiency"}
+FEATURES = {
+    "mean_r",
+    "mean_g",
+    "mean_b",
+    "lab_l",
+    "lab_a",
+    "lab_b",
+    "lab_a_std",
+    "lab_b_std",
+    "yellow_frac",
+}  # feature set F4
 
 
 def frame_with_plants(positions: set[int]) -> np.ndarray:
@@ -107,10 +119,10 @@ def test_plants_get_a_class_and_the_rule_that_decided_it(app: Flask) -> None:
     for plant in analysis.plants[:5]:
         assert plant.status in CLASSES and plant.status == plant.observed
         assert 0 < plant.confidence <= 1
-        assert set(plant.features) == {"mean_r", "mean_g", "mean_b"}
+        assert set(plant.features) == set(FEATURES)
         assert plant.rule_path
     assert analysis.plants[5].status == "no_plant"
-    assert analysis.model_version == "c45-0.1.0"
+    assert analysis.model_version == "c45-0.2.0"
     assert analysis.consensus is False
 
 
@@ -130,18 +142,23 @@ def test_a_plant_taken_away_is_noticed_after_two_analyses(app: Flask) -> None:
     assert analyzer.run(empty, settings()).plants[0].status == "no_plant"
 
 
-def fake_predictions(monkeypatch: pytest.MonkeyPatch, svm_label: str) -> None:
-    """The tree says normal; the SVM says `svm_label`; the other comparators say normal."""
+def fake_predictions(monkeypatch: pytest.MonkeyPatch, best_label: str) -> None:
+    """The tree says normal; the best comparator (highest test macro F1 in the registry) says
+    `best_label`; the other comparators say normal."""
 
     def predict(entry: dict, values: dict) -> Prediction:
-        label = svm_label if entry["algorithm"] == "svm" else "normal"
+        comparators = [
+            m for m in registry_service.load_registry()["models"] if m["role"] != "primary"
+        ]
+        best = max(comparators, key=lambda m: m["metrics"]["macro_f1"])
+        label = best_label if entry["algorithm"] == best["algorithm"] else "normal"
         return Prediction(label, 0.9)
 
     monkeypatch.setattr(prediction, "predict_entry", predict)
 
 
 def test_comparators_vote_when_consensus_is_on(app: Flask, monkeypatch: pytest.MonkeyPatch) -> None:
-    fake_predictions(monkeypatch, svm_label="normal")
+    fake_predictions(monkeypatch, best_label="normal")
     config = settings(consensus_enabled=True, stabilizer_window=1, stabilizer_min_votes=1)
     analysis = Analyzer().run(frame_with_plants({1}), config)
 
@@ -154,7 +171,7 @@ def test_comparators_vote_when_consensus_is_on(app: Flask, monkeypatch: pytest.M
 def test_a_plant_the_best_comparator_disagrees_on_needs_a_check(
     app: Flask, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    fake_predictions(monkeypatch, svm_label="n_deficiency")
+    fake_predictions(monkeypatch, best_label="n_deficiency")
     config = settings(consensus_enabled=True, stabilizer_window=1, stabilizer_min_votes=1)
     plant = Analyzer().run(frame_with_plants({1}), config).plants[0]
     assert plant.status == "needs_check"
@@ -165,7 +182,7 @@ def test_a_plant_the_best_comparator_disagrees_on_needs_a_check(
 def test_comparators_do_not_run_when_consensus_is_off(
     app: Flask, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    fake_predictions(monkeypatch, svm_label="n_deficiency")
+    fake_predictions(monkeypatch, best_label="n_deficiency")
     config = settings(stabilizer_window=1, stabilizer_min_votes=1)
     plant = Analyzer().run(frame_with_plants({1}), config).plants[0]
     assert plant.status == "normal"
@@ -222,7 +239,7 @@ def test_the_endpoint_returns_the_latest_analysis(
     results.write(analysis)
     body = client.get("/api/camera/analysis", headers=viewer_headers).get_json()
     assert body["analyzed_at"].endswith("Z")
-    assert body["model_version"] == "c45-0.1.0"
+    assert body["model_version"] == "c45-0.2.0"
     assert len(body["plants"]) == 6
     assert body["plants"][0]["status"] in CLASSES
 

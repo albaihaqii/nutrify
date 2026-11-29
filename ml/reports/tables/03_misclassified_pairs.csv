@@ -1,5 +1,6 @@
 label,pred,jumlah
-Defisiensi Fe,Defisiensi N,8
-Defisiensi Fe,Normal,21
-Defisiensi N,Defisiensi Fe,15
-Normal,Defisiensi Fe,42
+Defisiensi Fe,Defisiensi N,1
+Defisiensi Fe,Normal,36
+Defisiensi N,Defisiensi Fe,10
+Defisiensi N,Normal,2
+Normal,Defisiensi Fe,22

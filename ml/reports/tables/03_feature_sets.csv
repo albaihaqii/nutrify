@@ -1,0 +1,6 @@
+,jumlah_fitur,fitur
+F0,3,"Mean_R, Mean_G, Mean_B"
+F1,6,"Mean_R, Mean_G, Mean_B, Lab_L, Lab_a, Lab_b"
+F2,7,"Mean_R, Mean_G, Mean_B, Norm_R, Norm_G, Ratio_GR, ExGR"
+F3,8,"Mean_R, Mean_G, Mean_B, Lab_L, Lab_a, Lab_b, Lab_C, Lab_h"
+F4,9,"Mean_R, Mean_G, Mean_B, Lab_L, Lab_a, Lab_b, Lab_a_std, Lab_b_std, Yellow_frac"

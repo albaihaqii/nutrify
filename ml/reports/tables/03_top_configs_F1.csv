@@ -1,0 +1,6 @@
+,varian,kedalaman,min_samples_leaf,confidence_factor,val_f1_mean,val_f1_sd,leaves_mean
+45,Pra + pasca,5,2,0.1,0.7136,0.1053,10.4667
+57,Pra + pasca,6,2,0.1,0.7136,0.1054,11.2667
+58,Pra + pasca,6,2,0.25,0.7122,0.1021,14.0667
+47,Pra + pasca,5,2,0.4,0.7101,0.1039,12.3333
+7,Pra-pemangkasan,5,2,,0.7091,0.1078,15.5333

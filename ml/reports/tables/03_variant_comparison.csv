@@ -1,9 +1,21 @@
 himpunan,varian,kedalaman,min_daun,CF,F1 makro latih,F1 makro validasi,SD validasi,akurasi validasi,daun (rata-rata),kedalaman pohon (rata-rata)
-A1,Tanpa pemangkasan,tak terbatas,1,,1.0,0.6731,0.083,0.6729,58.6667,14.6
-A1,Pra-pemangkasan,3,10,,0.7465,0.689,0.079,0.692,7.0,3.0
-A1,Pasca-pemangkasan,tak terbatas,1,0.25,0.9442,0.6829,0.0828,0.6813,35.2,12.2
-A1,Pra + pasca,3,10,0.4,0.7495,0.6988,0.0804,0.7006,5.1333,2.9333
-A2,Tanpa pemangkasan,tak terbatas,1,,1.0,0.6762,0.0983,0.6749,47.8667,13.3333
-A2,Pra-pemangkasan,6,2,,0.8907,0.7138,0.1019,0.7159,23.0667,6.0
-A2,Pasca-pemangkasan,tak terbatas,1,0.1,0.9329,0.7097,0.0985,0.7105,25.0667,10.0
-A2,Pra + pasca,5,2,0.05,0.8491,0.7307,0.1118,0.7302,12.0,4.9333
+F0,Tanpa pemangkasan,tak terbatas,1,,1.0,0.6537,0.0778,0.6489,60.9333,14.8
+F0,Pra-pemangkasan,3,2,,0.7577,0.6769,0.0703,0.6796,7.3333,3.0
+F0,Pasca-pemangkasan,tak terbatas,1,0.1,0.9009,0.6773,0.0799,0.6799,26.4,9.6667
+F0,Pra + pasca,3,2,0.05,0.758,0.6814,0.0656,0.6868,6.1333,3.0
+F1,Tanpa pemangkasan,tak terbatas,1,,1.0,0.6823,0.0827,0.682,51.2667,16.6
+F1,Pra-pemangkasan,5,2,,0.8439,0.7091,0.1078,0.7214,15.5333,5.0
+F1,Pasca-pemangkasan,tak terbatas,1,0.1,0.8994,0.7013,0.0957,0.7025,20.8667,9.4667
+F1,Pra + pasca,5,2,0.1,0.8362,0.7136,0.1053,0.7214,10.4667,4.8667
+F2,Tanpa pemangkasan,tak terbatas,1,,1.0,0.664,0.0996,0.657,43.3333,13.4
+F2,Pra-pemangkasan,4,10,,0.8055,0.6846,0.0853,0.6971,11.0667,4.0
+F2,Pasca-pemangkasan,tak terbatas,1,0.1,0.9486,0.6736,0.0971,0.6683,25.3333,11.0
+F2,Pra + pasca,tak terbatas,5,0.05,0.8791,0.6858,0.1098,0.6822,12.7333,6.4
+F3,Tanpa pemangkasan,tak terbatas,1,,1.0,0.6666,0.0954,0.663,40.9333,12.2667
+F3,Pra-pemangkasan,5,5,,0.881,0.7008,0.1026,0.7086,16.9333,5.0
+F3,Pasca-pemangkasan,tak terbatas,1,0.25,0.9789,0.6677,0.095,0.6641,30.4667,11.2
+F3,Pra + pasca,5,5,0.4,0.8833,0.6934,0.1024,0.6957,11.8667,5.0
+F4,Tanpa pemangkasan,tak terbatas,1,,1.0,0.7444,0.0822,0.7274,32.6,12.5333
+F4,Pra-pemangkasan,4,5,,0.8709,0.7756,0.0899,0.7634,9.6667,4.0
+F4,Pasca-pemangkasan,tak terbatas,1,0.05,0.9453,0.7577,0.0868,0.7407,17.2667,10.0667
+F4,Pra + pasca,4,5,0.4,0.8714,0.7756,0.0899,0.7634,6.8667,3.9333

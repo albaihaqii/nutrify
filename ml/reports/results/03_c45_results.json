@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-19T14:41:14",
+  "created_at": "2026-11-29T10:09:19",
   "model": "c45",
   "seed": 42,
   "libraries": {
@@ -11,13 +11,13 @@
   "hardware": {
     "Laptop": "Lenovo LOQ 15IAX9",
     "CPU": "Intel Core i5-12450HX, 2.40 GHz",
-    "RAM": "12 GB DDR5 (11,7 GB dapat dipakai)",
-    "GPU": "Tidak dipakai (RTX 3050 tersedia, scikit-learn berjalan di CPU)",
+    "RAM": "12 GB DDR5",
+    "GPU": "Tidak dipakai (scikit-learn berjalan di CPU)",
     "Sistem": "Windows 11 Home, 64-bit"
   },
   "data": {
-    "train_rows": 304,
-    "train_groups": 108,
+    "train_rows": 309,
+    "train_groups": 129,
     "class_weight": "balanced",
     "fold_columns": [
       "fold_r1",
@@ -35,123 +35,213 @@
     }
   },
   "feature_set_decision": {
-    "selected": "A1",
-    "difference_a2_minus_a1": 0.031881866094017886,
-    "a1_sd": 0.08041262891681128,
-    "rule": "A2 replaces A1 only if the difference exceeds the A1 fold SD"
+    "selected": "F4",
+    "rule_choice": "F1",
+    "manual_override": "F4",
+    "rule": "smallest feature set whose mean validation macro F1 is within one fold SD of the best set",
+    "table": {
+      "F0": {
+        "jumlah_fitur": 3,
+        "F1_makro_validasi": 0.6813874162,
+        "SD": 0.0656168792,
+        "lolos_batas": false,
+        "batas_F1": 0.6857,
+        "daun": 6.1333333333
+      },
+      "F1": {
+        "jumlah_fitur": 6,
+        "F1_makro_validasi": 0.7136431023,
+        "SD": 0.1052514086,
+        "lolos_batas": true,
+        "batas_F1": 0.6857,
+        "daun": 10.4666666667
+      },
+      "F2": {
+        "jumlah_fitur": 7,
+        "F1_makro_validasi": 0.6857782873,
+        "SD": 0.1097561736,
+        "lolos_batas": true,
+        "batas_F1": 0.6857,
+        "daun": 12.7333333333
+      },
+      "F3": {
+        "jumlah_fitur": 8,
+        "F1_makro_validasi": 0.7007858641,
+        "SD": 0.1026365493,
+        "lolos_batas": true,
+        "batas_F1": 0.6857,
+        "daun": 16.9333333333
+      },
+      "F4": {
+        "jumlah_fitur": 9,
+        "F1_makro_validasi": 0.7755743853,
+        "SD": 0.0898679194,
+        "lolos_batas": true,
+        "batas_F1": 0.6857,
+        "daun": 6.8666666667
+      }
+    }
   },
   "best_config": {
-    "A1": {
+    "F0": {
       "variant": "both",
       "params": {
         "max_depth": 3,
-        "min_samples_leaf": 10,
-        "confidence_factor": 0.4
+        "min_samples_leaf": 2,
+        "confidence_factor": 0.05
       },
-      "val_macro_f1_mean": 0.6987996345351545,
-      "val_macro_f1_sd": 0.08041262891681128,
-      "train_macro_f1_mean": 0.7495272717960089,
-      "leaves_mean": 5.133333333333334
+      "val_macro_f1_mean": 0.6813874161679384,
+      "val_macro_f1_sd": 0.06561687916184304,
+      "train_macro_f1_mean": 0.7579617135959474,
+      "leaves_mean": 6.133333333333334
     },
-    "A2": {
+    "F1": {
       "variant": "both",
       "params": {
         "max_depth": 5,
         "min_samples_leaf": 2,
+        "confidence_factor": 0.1
+      },
+      "val_macro_f1_mean": 0.713643102307575,
+      "val_macro_f1_sd": 0.10525140858478998,
+      "train_macro_f1_mean": 0.8361906952504542,
+      "leaves_mean": 10.466666666666667
+    },
+    "F2": {
+      "variant": "both",
+      "params": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
         "confidence_factor": 0.05
       },
-      "val_macro_f1_mean": 0.7306815006291724,
-      "val_macro_f1_sd": 0.1118384368389701,
-      "train_macro_f1_mean": 0.8490686156261184,
-      "leaves_mean": 12.0
+      "val_macro_f1_mean": 0.6857782873105873,
+      "val_macro_f1_sd": 0.1097561736333849,
+      "train_macro_f1_mean": 0.8791289169822637,
+      "leaves_mean": 12.733333333333333
+    },
+    "F3": {
+      "variant": "pre",
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "confidence_factor": null
+      },
+      "val_macro_f1_mean": 0.7007858640569984,
+      "val_macro_f1_sd": 0.10263654931109194,
+      "train_macro_f1_mean": 0.8810139864083779,
+      "leaves_mean": 16.933333333333334
+    },
+    "F4": {
+      "variant": "both",
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 5,
+        "confidence_factor": 0.4
+      },
+      "val_macro_f1_mean": 0.7755743852627004,
+      "val_macro_f1_sd": 0.08986791941087831,
+      "train_macro_f1_mean": 0.8713825995068866,
+      "leaves_mean": 6.866666666666666
     }
   },
   "selected": {
-    "feature_set": "A1",
+    "feature_set": "F4",
     "features": [
       "Mean_R",
       "Mean_G",
-      "Mean_B"
+      "Mean_B",
+      "Lab_L",
+      "Lab_a",
+      "Lab_b",
+      "Lab_a_std",
+      "Lab_b_std",
+      "Yellow_frac"
     ],
     "params": {
-      "max_depth": 3,
-      "min_samples_leaf": 10,
+      "max_depth": 4,
+      "min_samples_leaf": 5,
       "confidence_factor": 0.4
     },
     "final_tree": {
-      "leaves": 5,
-      "depth": 3
+      "leaves": 8,
+      "depth": 4
     },
     "oof_metrics": {
-      "macro_f1_fold_mean": 0.6987996345351546,
-      "macro_f1_fold_sd": 0.08041262891681128,
-      "accuracy_fold_mean": 0.7005591240247516,
+      "macro_f1_fold_mean": 0.7755743852627004,
+      "macro_f1_fold_sd": 0.08986791941087831,
+      "accuracy_fold_mean": 0.7633822540296834,
       "per_class_recall": {
-        "normal": 0.5072463768115942,
-        "n_deficiency": 0.7761904761904762,
-        "fe_deficiency": 0.7863849765258216
+        "normal": 0.7584097859327217,
+        "n_deficiency": 0.8425925925925926,
+        "fe_deficiency": 0.7083333333333334
       }
     },
     "bootstrap_95ci": {
       "F1 makro": {
-        "estimate": 0.7029577709736241,
-        "low": 0.633269602716843,
-        "high": 0.7592170112327027
+        "estimate": 0.7789717564034594,
+        "low": 0.7067839722256581,
+        "high": 0.840149076523853
       },
       "Akurasi": {
-        "estimate": 0.6995614035087719,
-        "low": 0.6337882927442022,
-        "high": 0.7626466489533619
+        "estimate": 0.7572815533980582,
+        "low": 0.6845637583892618,
+        "high": 0.8274760383386581
       },
       "Recall Defisiensi N": {
-        "estimate": 0.7761904761904762,
-        "low": 0.5902717911877395,
-        "high": 0.928043831168831
+        "estimate": 0.8425925925925926,
+        "low": 0.6507359307359308,
+        "high": 0.9715468777028196
       },
       "Recall Defisiensi Fe": {
-        "estimate": 0.7863849765258216,
-        "low": 0.7302925809822363,
-        "high": 0.8438548037088183
+        "estimate": 0.7083333333333334,
+        "low": 0.6039981582744741,
+        "high": 0.8133373015873016
       },
       "Recall Normal": {
-        "estimate": 0.5072463768115942,
-        "low": 0.40229039891818796,
-        "high": 0.6153921568627451
+        "estimate": 0.7584097859327217,
+        "low": 0.6391430990471858,
+        "high": 0.8723933867550886
       }
     }
   },
   "compute": {
     "preprocessing_ms_per_image": {
-      "mean": 7.935,
-      "sd": 6.155
+      "mean": 10.309,
+      "sd": 7.694
     },
     "final_train_seconds": {
-      "mean": 0.004930610000064917,
-      "sd": 0.002930544513894956,
+      "mean": 0.015059465000376804,
+      "sd": 0.0011000969426140125,
       "n": 20
     },
     "tuning_seconds": {
-      "A1": 12.75075730000026,
-      "A2": 7.481190199999219
+      "F0": 27.299071800000092,
+      "F1": 34.02612170000066,
+      "F2": 8.289934399999765,
+      "F3": 8.489501799998834,
+      "F4": 27.57093890000033
     },
     "predict_ms_per_sample_model": {
-      "mean_ms": 0.003213223684078433,
-      "sd_ms": 0.000530207720955009,
-      "n_samples": 304,
+      "mean_ms": 0.0037794822053139887,
+      "sd_ms": 0.0012375785505017896,
+      "n_samples": 309,
       "repeats": 5
     },
     "predict_ms_per_sample_json": {
-      "mean_ms": 0.0008558552622162097,
-      "sd_ms": 0.00017456158645116237,
-      "n_samples": 304,
+      "mean_ms": 0.0007587055051036203,
+      "sd_ms": 8.422003111036684e-05,
+      "n_samples": 309,
       "repeats": 5
     }
   },
   "artifacts": {
     "tree_json": "models\\candidates\\c45_candidate.json",
     "oof": [
-      "reports/results/03_c45_oof_A1.csv",
-      "reports/results/03_c45_oof_A2.csv"
+      "reports/results/03_c45_oof_F0.csv",
+      "reports/results/03_c45_oof_F1.csv",
+      "reports/results/03_c45_oof_F2.csv",
+      "reports/results/03_c45_oof_F3.csv",
+      "reports/results/03_c45_oof_F4.csv"
     ]
   }
 }

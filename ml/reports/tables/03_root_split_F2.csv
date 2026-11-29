@@ -1,0 +1,8 @@
+fitur,ambang_t,gain,split_info,gain_ratio,gain >= rata-rata,terpilih,n_kiri,n_kanan
+Mean_R,144.55,0.439318,0.923575,0.475671,True,False,225,84
+Mean_G,151.65,0.263827,0.987369,0.267202,False,False,192,117
+Mean_B,69.15,0.072712,0.96415,0.075416,False,False,188,121
+Norm_R,0.375,0.375097,0.993361,0.377604,True,False,158,151
+Norm_G,0.436,0.203319,0.997899,0.203747,False,False,158,151
+Ratio_GR,1.1,0.653082,0.986958,0.661712,True,True,111,198
+ExGR,0.221,0.380049,0.986293,0.385331,True,False,165,144

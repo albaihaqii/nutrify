@@ -1,18 +1,19 @@
-"""Image preprocessing pipeline of Nutrify.
+"""Pipeline praproses citra Nutrify.
 
-The same functions are used by the training notebooks and by the live vision worker, so the
-features seen in training and at runtime are computed identically (docs/ML.md, section 3).
+Fungsi yang sama dipakai oleh notebook pelatihan dan oleh worker visi yang berjalan langsung,
+sehingga fitur saat pelatihan dan saat dipakai dihitung dengan cara yang persis sama
+(docs/ML.md, bagian 3).
 
-Pipeline (one plant per image):
+Pipeline (satu tanaman per citra):
 
-    1. resize          256 x 256, area interpolation
-    2. gaussian blur   5 x 5, used for segmentation only
-    3. CIELAB          8-bit OpenCV scale, converted back to physical units for features
-    4. threshold       Otsu on one colour channel (default: a*)
-    5. morphology      opening, then closing, 5 x 5 ellipse, then select blobs (see component_rule)
-    6. segmentation    mask applied to the resized, unblurred image
-    7. contour         largest contour and bounding box (visual check, not a feature)
-    8. colour features mean R, G, B and mean L*, a*, b* over mask pixels only
+    1. resize          256 x 256, interpolasi area
+    2. gaussian blur   5 x 5, hanya untuk segmentasi
+    3. CIELAB          skala 8-bit OpenCV, diubah ke satuan fisik saat mengambil fitur
+    4. threshold       Otsu pada satu kanal warna (bawaan: a*, proyek memakai b*)
+    5. morfologi       opening lalu closing, elips 5 x 5, lalu pilih blob (lihat component_rule)
+    6. segmentasi      mask dikalikan citra hasil resize yang tidak diburamkan
+    7. kontur          kontur terbesar dan bounding box (pemeriksaan visual, bukan fitur)
+    8. fitur warna     himpunan F0 sampai F4 (lihat FEATURE_SETS), dihitung hanya pada piksel mask
 """
 
 from __future__ import annotations
@@ -27,8 +28,60 @@ CLASS_CODES = ("normal", "n_deficiency", "fe_deficiency")
 SEGMENTATION_CHANNELS = ("a", "b", "chroma")
 COMPONENT_RULES = ("largest", "relative")
 
-FEATURES_A1 = ("Mean_R", "Mean_G", "Mean_B")
-FEATURES_A2 = FEATURES_A1 + ("Lab_L", "Lab_a", "Lab_b")
+# ---------------------------------------------------------------------------
+# Himpunan fitur
+# ---------------------------------------------------------------------------
+# Setiap himpunan memperluas himpunan sebelumnya dengan satu gagasan baru:
+#   F0  rata-rata RGB (model v0.1.0)
+#   F1  F0 + rata-rata CIELAB (sama dengan A2 pada versi lama)
+#   F2  F0 + warna ternormalisasi dan indeks hijau (tahan perubahan cahaya)
+#   F3  F1 + kroma dan sudut hue (koordinat putar yang tidak bisa dibentuk pohon sendiri)
+#   F4  F1 + sebaran warna dalam daun dan persentase piksel kuning (menangkap bercak)
+FEATURES_F0 = ("Mean_R", "Mean_G", "Mean_B")
+FEATURES_F1 = FEATURES_F0 + ("Lab_L", "Lab_a", "Lab_b")
+FEATURES_F2 = FEATURES_F0 + ("Norm_R", "Norm_G", "Ratio_GR", "ExGR")
+FEATURES_F3 = FEATURES_F1 + ("Lab_C", "Lab_h")
+FEATURES_F4 = FEATURES_F1 + ("Lab_a_std", "Lab_b_std", "Yellow_frac")
+
+FEATURE_SETS = {
+    "F0": FEATURES_F0,
+    "F1": FEATURES_F1,
+    "F2": FEATURES_F2,
+    "F3": FEATURES_F3,
+    "F4": FEATURES_F4,
+}
+
+# Nama lama tetap tersedia supaya kode dan notebook yang sudah ada tidak rusak.
+FEATURES_A1 = FEATURES_F0
+FEATURES_A2 = FEATURES_F1
+
+# Semua fitur yang dihitung, dalam urutan tetap (dipakai sebagai kolom features.csv).
+FEATURES_ALL = (
+    "Mean_R", "Mean_G", "Mean_B",
+    "Lab_L", "Lab_a", "Lab_b",
+    "Norm_R", "Norm_G", "Ratio_GR", "ExGR",
+    "Lab_C", "Lab_h",
+    "Lab_a_std", "Lab_b_std", "Yellow_frac",
+)  # fmt: skip
+
+# Jumlah desimal per fitur. Rata-rata warna cukup satu desimal, tetapi rasio dan warna
+# ternormalisasi bernilai kecil sehingga butuh ketelitian lebih agar tidak hilang.
+FEATURE_DECIMALS = {
+    "Mean_R": 1, "Mean_G": 1, "Mean_B": 1,
+    "Lab_L": 1, "Lab_a": 1, "Lab_b": 1,
+    "Norm_R": 4, "Norm_G": 4, "Ratio_GR": 4, "ExGR": 4,
+    "Lab_C": 1, "Lab_h": 1,
+    "Lab_a_std": 2, "Lab_b_std": 2, "Yellow_frac": 4,
+}  # fmt: skip
+
+# Piksel dihitung "kuning" bila sudut hue Lab-nya di bawah batas ini (hijau daun sehat sekitar
+# 120 sampai 135 derajat, kuning sekitar 90 sampai 105, oranye dan coklat di bawah 90) dan
+# warnanya cukup pekat sehingga bukan abu-abu atau bayangan gelap.
+YELLOW_HUE_MAX = 105.0
+YELLOW_MIN_CHROMA = 20.0
+
+# Pencegah pembagian dengan nol pada rasio warna.
+EPS = 1e-6
 
 QC_OK = "ok"
 QC_INVALID_LEAF = "invalid_leaf"
@@ -36,7 +89,7 @@ QC_INVALID_LEAF = "invalid_leaf"
 
 @dataclass(frozen=True)
 class PipelineConfig:
-    """Parameters of the pipeline. They are stored in the model registry."""
+    """Parameter pipeline. Nilainya disimpan di registry model."""
 
     resize: int = 256
     blur_kernel: int = 5
@@ -63,7 +116,7 @@ class PipelineConfig:
 
 @dataclass
 class PipelineResult:
-    """Output of one run of the pipeline."""
+    """Hasil satu kali pipeline."""
 
     features: dict[str, float]
     mask_area_ratio: float
@@ -73,12 +126,12 @@ class PipelineResult:
 
 
 # ---------------------------------------------------------------------------
-# Reading
+# Membaca citra
 # ---------------------------------------------------------------------------
 
 
 def read_image_bgr(path: str | Path) -> np.ndarray:
-    """Read an image as a BGR uint8 array. Works with non-ASCII Windows paths."""
+    """Baca citra sebagai larik BGR uint8. Aman untuk jalur Windows non-ASCII."""
     data = np.fromfile(str(path), dtype=np.uint8)
     image = cv2.imdecode(data, cv2.IMREAD_COLOR)
     if image is None:
@@ -87,27 +140,27 @@ def read_image_bgr(path: str | Path) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# Steps 1 to 3
+# Tahap 1 sampai 3
 # ---------------------------------------------------------------------------
 
 
 def resize_square(bgr: np.ndarray, size: int) -> np.ndarray:
-    """Step 1: resize to size x size with area interpolation."""
+    """Tahap 1: ubah ukuran ke size x size dengan interpolasi area."""
     return cv2.resize(bgr, (size, size), interpolation=cv2.INTER_AREA)
 
 
 def gaussian_blur(bgr: np.ndarray, kernel: int) -> np.ndarray:
-    """Step 2: Gaussian blur. Sigma is derived from the kernel size (OpenCV sigma = 0)."""
+    """Tahap 2: Gaussian blur. Sigma diturunkan dari ukuran kernel (OpenCV sigma = 0)."""
     return cv2.GaussianBlur(bgr, (kernel, kernel), 0)
 
 
 def to_lab_uint8(bgr: np.ndarray) -> np.ndarray:
-    """Step 3: BGR to CIELAB in the 8-bit OpenCV scale (L*255/100, a+128, b+128)."""
+    """Tahap 3: BGR ke CIELAB pada skala 8-bit OpenCV (L*255/100, a+128, b+128)."""
     return cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
 
 
 def lab_uint8_to_physical(lab8: np.ndarray) -> np.ndarray:
-    """Convert OpenCV 8-bit Lab to physical units: L* in 0..100, a* and b* centred on 0."""
+    """Ubah Lab 8-bit OpenCV ke satuan fisik: L* 0 sampai 100, a* dan b* berpusat di 0."""
     lab = lab8.astype(np.float32)
     lab[..., 0] = lab[..., 0] * 100.0 / 255.0
     lab[..., 1] -= 128.0
@@ -116,15 +169,15 @@ def lab_uint8_to_physical(lab8: np.ndarray) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# Step 4: Otsu threshold
+# Tahap 4: threshold Otsu
 # ---------------------------------------------------------------------------
 
 
 def otsu_threshold(channel: np.ndarray) -> int:
-    """Otsu threshold of an 8-bit channel, implemented from the histogram.
+    """Ambang Otsu dari kanal 8-bit, dihitung langsung dari histogram.
 
-    Maximises the between-class variance  w0 * w1 * (mu0 - mu1)^2.
-    Pixels with a value <= threshold belong to class 0, the others to class 1.
+    Mencari ambang t yang memaksimalkan varians antar-kelas  w0 * w1 * (mu0 - mu1)^2.
+    Piksel bernilai <= t masuk kelas 0, sisanya kelas 1.
     """
     if channel.dtype != np.uint8:
         raise ValueError("otsu_threshold expects a uint8 channel")
@@ -139,18 +192,19 @@ def otsu_threshold(channel: np.ndarray) -> int:
     with np.errstate(divide="ignore", invalid="ignore"):
         between = (total_mean * weight0 - cumulative_mean) ** 2 / (weight0 * (1.0 - weight0))
 
+    # Semua piksel bernilai sama: tidak ada ambang yang bermakna.
     if np.all(np.isnan(between)):
         return int(channel.flat[0])
     return int(np.nanargmax(between))
 
 
 def segmentation_values(lab8: np.ndarray, channel: str) -> tuple[np.ndarray, bool]:
-    """Pick the 8-bit values that Otsu is applied to.
+    """Pilih nilai 8-bit yang akan diberi ambang Otsu.
 
-    Returns the values and whether the leaf is the HIGH class.
-    - "a": a* channel; green leaf has a low a*, so the leaf is the low class.
-    - "b": b* channel; green and yellow leaf have a high b*, background is near zero.
-    - "chroma": sqrt(a*^2 + b*^2); coloured leaf is high, grey and white background is low.
+    Mengembalikan nilai kanal dan apakah daun termasuk kelas TINGGI.
+    - "a"     : kanal a*; daun hijau bernilai a* rendah, jadi daun adalah kelas rendah.
+    - "b"     : kanal b*; daun hijau dan kuning bernilai b* tinggi, latar mendekati nol.
+    - "chroma": sqrt(a*^2 + b*^2); daun berwarna tinggi, latar abu-abu atau putih rendah.
     """
     if channel == "a":
         return lab8[..., 1], False
@@ -165,29 +219,41 @@ def segmentation_values(lab8: np.ndarray, channel: str) -> tuple[np.ndarray, boo
 
 
 def threshold_mask(values: np.ndarray, leaf_is_high: bool) -> tuple[np.ndarray, int]:
-    """Step 4: binary mask (1 = leaf) from Otsu's threshold. Returns the mask and the threshold."""
+    """Tahap 4: mask biner (1 = daun) dari ambang Otsu. Mengembalikan mask dan ambangnya."""
     threshold = otsu_threshold(values)
     leaf = values > threshold if leaf_is_high else values <= threshold
     return leaf.astype(np.uint8), threshold
 
 
 # ---------------------------------------------------------------------------
-# Step 5: morphology
+# Tahap 5: morfologi
 # ---------------------------------------------------------------------------
 
 
+def _ellipse_kernel(size: int) -> np.ndarray:
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+
+
+def morph_open(mask: np.ndarray, size: int) -> np.ndarray:
+    """Tahap 5a: opening (erosi lalu dilasi), menghapus bintik kecil di luar daun."""
+    return cv2.morphologyEx(mask, cv2.MORPH_OPEN, _ellipse_kernel(size))
+
+
+def morph_close(mask: np.ndarray, size: int) -> np.ndarray:
+    """Tahap 5b: closing (dilasi lalu erosi), menutup lubang kecil di dalam daun."""
+    return cv2.morphologyEx(mask, cv2.MORPH_CLOSE, _ellipse_kernel(size))
+
+
 def open_close(mask: np.ndarray, size: int) -> np.ndarray:
-    """Step 5a: opening, then closing, with an elliptical kernel."""
-    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
-    opened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
-    return cv2.morphologyEx(opened, cv2.MORPH_CLOSE, kernel)
+    """Tahap 5a dan 5b: opening dulu, baru closing, dengan kernel elips."""
+    return morph_close(morph_open(mask, size), size)
 
 
 def select_components(mask: np.ndarray, rule: str = "largest", min_ratio: float = 0.05) -> np.ndarray:
-    """Step 5b: choose which connected blobs are leaf.
+    """Tahap 5c: pilih blob terhubung mana yang dianggap daun.
 
-    - "largest": keep only the largest blob.
-    - "relative": keep every blob whose area is at least `min_ratio` times the largest blob.
+    - "largest" : hanya blob terbesar yang dipertahankan.
+    - "relative": semua blob yang luasnya minimal `min_ratio` kali blob terbesar dipertahankan.
     """
     if rule not in COMPONENT_RULES:
         raise ValueError(f"rule must be one of {COMPONENT_RULES}")
@@ -205,22 +271,22 @@ def select_components(mask: np.ndarray, rule: str = "largest", min_ratio: float 
 def clean_mask(
     mask: np.ndarray, size: int, rule: str = "largest", min_ratio: float = 0.05
 ) -> np.ndarray:
-    """Step 5: opening, closing, then blob selection."""
+    """Tahap 5: opening, closing, lalu pemilihan blob."""
     return select_components(open_close(mask, size), rule, min_ratio)
 
 
 # ---------------------------------------------------------------------------
-# Steps 6 and 7
+# Tahap 6 dan 7
 # ---------------------------------------------------------------------------
 
 
 def apply_mask(bgr: np.ndarray, mask: np.ndarray) -> np.ndarray:
-    """Step 6: keep leaf pixels, set the rest to black."""
+    """Tahap 6: pertahankan piksel daun, piksel lain dijadikan hitam."""
     return bgr * mask[..., None]
 
 
 def find_leaf_contour(mask: np.ndarray):
-    """Step 7: largest external contour and its bounding box (x, y, w, h)."""
+    """Tahap 7: kontur luar terbesar dan bounding box-nya (x, y, w, h)."""
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
         return None, None
@@ -229,7 +295,7 @@ def find_leaf_contour(mask: np.ndarray):
 
 
 def draw_contour_overlay(bgr: np.ndarray, contour, box) -> np.ndarray:
-    """Draw the contour and the bounding box on a copy of the image."""
+    """Gambar kontur (merah) dan bounding box (biru) pada salinan citra."""
     overlay = bgr.copy()
     if contour is not None:
         cv2.drawContours(overlay, [contour], -1, (0, 0, 255), 2)
@@ -239,39 +305,76 @@ def draw_contour_overlay(bgr: np.ndarray, contour, box) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# Step 8: colour features
+# Tahap 8: fitur warna
 # ---------------------------------------------------------------------------
+
+
+def hue_chroma(a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Sudut hue (derajat, 0 sampai 360) dan kroma dari koordinat a* dan b*."""
+    hue = np.degrees(np.arctan2(b, a)) % 360.0
+    chroma = np.hypot(a, b)
+    return hue, chroma
 
 
 def extract_features(bgr: np.ndarray, lab8: np.ndarray, mask: np.ndarray) -> dict[str, float]:
-    """Step 8: mean colour over mask pixels only, rounded to one decimal.
+    """Tahap 8: semua fitur warna (FEATURES_ALL) dari piksel mask saja.
 
-    `bgr` and `lab8` must come from the resized, UNBLURRED image.
+    `bgr` dan `lab8` harus berasal dari citra hasil resize yang TIDAK diburamkan.
+    Nilai dibulatkan sesuai FEATURE_DECIMALS.
     """
     leaf = mask.astype(bool)
     if not leaf.any():
-        return {name: float("nan") for name in FEATURES_A2}
+        return {name: float("nan") for name in FEATURES_ALL}
 
+    # Rata-rata RGB dan Lab pada piksel daun.
     mean_bgr = bgr[leaf].mean(axis=0)
-    mean_lab = lab_uint8_to_physical(lab8)[leaf].mean(axis=0)
+    lab_leaf = lab_uint8_to_physical(lab8)[leaf]
+    mean_lab = lab_leaf.mean(axis=0)
+    red, green, blue = float(mean_bgr[2]), float(mean_bgr[1]), float(mean_bgr[0])
+
+    # Warna ternormalisasi: porsi tiap kanal terhadap jumlah RGB. Tidak terpengaruh terang-gelap.
+    total = max(red + green + blue, EPS)
+    norm_r, norm_g = red / total, green / total
+    norm_b = blue / total
+
+    # Indeks ExG - ExR (Meyer dan Neto, 2008) pada warna ternormalisasi: 2g - r - b - (1,4 r - g).
+    # ExG saja sama dengan 3g - 1 sehingga hanya menggandakan Norm_G, karena itu dipakai ExGR.
+    exgr = (2.0 * norm_g - norm_r - norm_b) - (1.4 * norm_r - norm_g)
+
+    # Kroma dan sudut hue dari rata-rata a* dan b* daun.
+    hue, chroma = hue_chroma(np.array(mean_lab[1]), np.array(mean_lab[2]))
+
+    # Sebaran warna dalam daun dan persentase piksel kuning (bercak menaikkan keduanya).
+    pixel_hue, pixel_chroma = hue_chroma(lab_leaf[:, 1], lab_leaf[:, 2])
+    yellow = (pixel_hue <= YELLOW_HUE_MAX) & (pixel_chroma >= YELLOW_MIN_CHROMA)
+
     values = {
-        "Mean_R": mean_bgr[2],
-        "Mean_G": mean_bgr[1],
-        "Mean_B": mean_bgr[0],
+        "Mean_R": red,
+        "Mean_G": green,
+        "Mean_B": blue,
         "Lab_L": mean_lab[0],
         "Lab_a": mean_lab[1],
         "Lab_b": mean_lab[2],
+        "Norm_R": norm_r,
+        "Norm_G": norm_g,
+        "Ratio_GR": green / max(red, EPS),
+        "ExGR": exgr,
+        "Lab_C": float(chroma),
+        "Lab_h": float(hue),
+        "Lab_a_std": lab_leaf[:, 1].std(),
+        "Lab_b_std": lab_leaf[:, 2].std(),
+        "Yellow_frac": yellow.mean(),
     }
-    return {name: round(float(value), 1) for name, value in values.items()}
+    return {name: round(float(values[name]), FEATURE_DECIMALS[name]) for name in FEATURES_ALL}
 
 
 # ---------------------------------------------------------------------------
-# Quality control and the full pipeline
+# Kontrol kualitas dan pipeline lengkap
 # ---------------------------------------------------------------------------
 
 
 def qc_status(mask_area_ratio: float, config: PipelineConfig) -> str:
-    """`invalid_leaf` when the leaf area ratio is outside the configured limits."""
+    """`invalid_leaf` bila rasio luas daun berada di luar batas yang dikonfigurasi."""
     if not np.isfinite(mask_area_ratio) or mask_area_ratio <= 0.0:
         return QC_INVALID_LEAF
     if mask_area_ratio < config.min_leaf_area_ratio or mask_area_ratio > config.max_leaf_area_ratio:
@@ -279,14 +382,18 @@ def qc_status(mask_area_ratio: float, config: PipelineConfig) -> str:
     return QC_OK
 
 
-def segment(resized: np.ndarray, config: PipelineConfig) -> tuple[np.ndarray, int, dict[str, np.ndarray]]:
-    """Steps 2 to 5: blur, Lab, Otsu, morphology. Returns the clean mask, the threshold, and
-    the intermediate images."""
+def segment(
+    resized: np.ndarray, config: PipelineConfig
+) -> tuple[np.ndarray, int, dict[str, np.ndarray]]:
+    """Tahap 2 sampai 5: blur, Lab, Otsu, morfologi. Mengembalikan mask bersih, ambang, dan
+    citra antara."""
     blurred = gaussian_blur(resized, config.blur_kernel)
     lab_blurred = to_lab_uint8(blurred)
     values, leaf_is_high = segmentation_values(lab_blurred, config.segmentation_channel)
     raw_mask, threshold = threshold_mask(values, leaf_is_high)
-    mask = clean_mask(raw_mask, config.morphology_size, config.component_rule, config.min_component_ratio)
+    mask = clean_mask(
+        raw_mask, config.morphology_size, config.component_rule, config.min_component_ratio
+    )
     steps = {
         "blurred": blurred,
         "lab_blurred": lab_blurred,
@@ -300,10 +407,11 @@ def segment(resized: np.ndarray, config: PipelineConfig) -> tuple[np.ndarray, in
 def process_image(
     bgr: np.ndarray, config: PipelineConfig, keep_steps: bool = False
 ) -> PipelineResult:
-    """Run the whole pipeline on one plant image (BGR, uint8)."""
+    """Jalankan seluruh pipeline pada satu citra tanaman (BGR, uint8)."""
     resized = resize_square(bgr, config.resize)
     mask, threshold, steps = segment(resized, config)
 
+    # Fitur diambil dari citra yang tidak diburamkan, blur hanya dipakai untuk segmentasi.
     lab_sharp = to_lab_uint8(resized)
     features = extract_features(resized, lab_sharp, mask)
     ratio = float(mask.mean())

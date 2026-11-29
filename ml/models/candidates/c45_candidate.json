@@ -5,7 +5,13 @@
   "features": [
     "Mean_R",
     "Mean_G",
-    "Mean_B"
+    "Mean_B",
+    "Lab_L",
+    "Lab_a",
+    "Lab_b",
+    "Lab_a_std",
+    "Lab_b_std",
+    "Yellow_frac"
   ],
   "classes": [
     "normal",
@@ -13,126 +19,198 @@
     "fe_deficiency"
   ],
   "params": {
-    "max_depth": 3,
-    "min_samples_leaf": 10,
+    "max_depth": 4,
+    "min_samples_leaf": 5,
     "confidence_factor": 0.4,
     "class_weight": "balanced"
   },
-  "n_leaves": 5,
-  "depth": 3,
+  "n_leaves": 8,
+  "depth": 4,
   "tree": {
     "leaf": false,
-    "feature": "Mean_R",
-    "threshold": 144.55,
-    "gain": 0.5026394490548305,
-    "gain_ratio": 0.537894052392939,
-    "samples": 304,
+    "feature": "Yellow_frac",
+    "threshold": 0.05365,
+    "gain": 0.6620923422748108,
+    "gain_ratio": 0.6841383931076349,
+    "samples": 309,
     "distribution": {
-      "normal": 92,
-      "n_deficiency": 70,
-      "fe_deficiency": 142
+      "normal": 109,
+      "n_deficiency": 72,
+      "fe_deficiency": 128
     },
     "left": {
       "leaf": false,
-      "feature": "Mean_R",
-      "threshold": 95.75,
-      "gain": 0.14210651282109588,
-      "gain_ratio": 0.15580993227953377,
-      "samples": 218,
+      "feature": "Lab_a",
+      "threshold": -21.15,
+      "gain": 0.17096102885728037,
+      "gain_ratio": 0.1746861654333428,
+      "samples": 213,
       "distribution": {
-        "normal": 91,
-        "n_deficiency": 9,
-        "fe_deficiency": 118
-      },
-      "left": {
-        "leaf": true,
-        "class": "normal",
-        "samples": 65,
-        "distribution": {
-          "normal": 47,
-          "n_deficiency": 0,
-          "fe_deficiency": 18
-        },
-        "confidence": 0.7230769230769231
-      },
-      "right": {
-        "leaf": true,
-        "class": "fe_deficiency",
-        "samples": 153,
-        "distribution": {
-          "normal": 44,
-          "n_deficiency": 9,
-          "fe_deficiency": 100
-        },
-        "confidence": 0.6535947712418301
-      }
-    },
-    "right": {
-      "leaf": false,
-      "feature": "Mean_R",
-      "threshold": 172.8,
-      "gain": 0.2437690691349692,
-      "gain_ratio": 0.2473500396983207,
-      "samples": 86,
-      "distribution": {
-        "normal": 1,
-        "n_deficiency": 61,
-        "fe_deficiency": 24
+        "normal": 107,
+        "n_deficiency": 1,
+        "fe_deficiency": 105
       },
       "left": {
         "leaf": false,
-        "feature": "Mean_B",
-        "threshold": 76.15,
-        "gain": 0.40979047150345216,
-        "gain_ratio": 0.4131801494000628,
-        "samples": 44,
+        "feature": "Mean_R",
+        "threshold": 125.85,
+        "gain": 0.07648131069141217,
+        "gain_ratio": 0.11222141248871632,
+        "samples": 84,
         "distribution": {
-          "normal": 1,
-          "n_deficiency": 19,
-          "fe_deficiency": 24
+          "normal": 66,
+          "n_deficiency": 1,
+          "fe_deficiency": 17
         },
         "left": {
           "leaf": true,
-          "class": "n_deficiency",
-          "samples": 19,
+          "class": "normal",
+          "samples": 68,
           "distribution": {
-            "normal": 0,
-            "n_deficiency": 16,
-            "fe_deficiency": 3
+            "normal": 58,
+            "n_deficiency": 1,
+            "fe_deficiency": 9
           },
-          "confidence": 0.8421052631578947
+          "confidence": 0.8529411764705882
+        },
+        "right": {
+          "leaf": false,
+          "feature": "Lab_a",
+          "threshold": -23.35,
+          "gain": 0.20588825948439116,
+          "gain_ratio": 0.2193993011902684,
+          "samples": 16,
+          "distribution": {
+            "normal": 8,
+            "n_deficiency": 0,
+            "fe_deficiency": 8
+          },
+          "left": {
+            "leaf": true,
+            "class": "normal",
+            "samples": 10,
+            "distribution": {
+              "normal": 7,
+              "n_deficiency": 0,
+              "fe_deficiency": 3
+            },
+            "confidence": 0.7
+          },
+          "right": {
+            "leaf": true,
+            "class": "fe_deficiency",
+            "samples": 6,
+            "distribution": {
+              "normal": 1,
+              "n_deficiency": 0,
+              "fe_deficiency": 5
+            },
+            "confidence": 0.8333333333333334
+          }
+        }
+      },
+      "right": {
+        "leaf": false,
+        "feature": "Mean_R",
+        "threshold": 110.45,
+        "gain": 0.19584794752849521,
+        "gain_ratio": 0.19807910536968015,
+        "samples": 129,
+        "distribution": {
+          "normal": 41,
+          "n_deficiency": 0,
+          "fe_deficiency": 88
+        },
+        "left": {
+          "leaf": false,
+          "feature": "Lab_b_std",
+          "threshold": 7.640000000000001,
+          "gain": 0.1590793705645226,
+          "gain_ratio": 0.33757827958877823,
+          "samples": 54,
+          "distribution": {
+            "normal": 32,
+            "n_deficiency": 0,
+            "fe_deficiency": 22
+          },
+          "left": {
+            "leaf": true,
+            "class": "normal",
+            "samples": 48,
+            "distribution": {
+              "normal": 32,
+              "n_deficiency": 0,
+              "fe_deficiency": 16
+            },
+            "confidence": 0.6666666666666666
+          },
+          "right": {
+            "leaf": true,
+            "class": "fe_deficiency",
+            "samples": 6,
+            "distribution": {
+              "normal": 0,
+              "n_deficiency": 0,
+              "fe_deficiency": 6
+            },
+            "confidence": 1.0
+          }
         },
         "right": {
           "leaf": true,
           "class": "fe_deficiency",
-          "samples": 25,
+          "samples": 75,
           "distribution": {
-            "normal": 1,
-            "n_deficiency": 3,
-            "fe_deficiency": 21
+            "normal": 9,
+            "n_deficiency": 0,
+            "fe_deficiency": 66
           },
-          "confidence": 0.84
+          "confidence": 0.88
         }
+      }
+    },
+    "right": {
+      "leaf": false,
+      "feature": "Lab_a_std",
+      "threshold": 7.005000000000001,
+      "gain": 0.5966900559268844,
+      "gain_ratio": 0.9384237174426128,
+      "samples": 96,
+      "distribution": {
+        "normal": 2,
+        "n_deficiency": 71,
+        "fe_deficiency": 23
+      },
+      "left": {
+        "leaf": true,
+        "class": "n_deficiency",
+        "samples": 72,
+        "distribution": {
+          "normal": 0,
+          "n_deficiency": 71,
+          "fe_deficiency": 1
+        },
+        "confidence": 0.9861111111111112
       },
       "right": {
         "leaf": true,
-        "class": "n_deficiency",
-        "samples": 42,
+        "class": "fe_deficiency",
+        "samples": 24,
         "distribution": {
-          "normal": 0,
-          "n_deficiency": 42,
-          "fe_deficiency": 0
+          "normal": 2,
+          "n_deficiency": 0,
+          "fe_deficiency": 22
         },
-        "confidence": 1.0
+        "confidence": 0.9166666666666666
       }
     }
   },
   "meta": {
-    "feature_set": "A1",
+    "feature_set": "F4",
     "class_weight": "balanced",
-    "trained_rows": 304,
-    "trained_groups": 108,
+    "trained_rows": 309,
+    "trained_groups": 129,
     "seed": 42,
-    "created_at": "2026-11-19T14:41:13"
+    "created_at": "2026-11-29T10:09:18"
   }
 }

@@ -4,6 +4,7 @@ import { plantStatusIcon } from '@/lib/plant-status'
 import { StatusBadge } from '@/components/status-badge'
 import { labelStatus } from '@/features/dataset/data/dataset'
 import {
+  FEATURE_DECIMALS,
   LOW_CONFIDENCE_THRESHOLD,
   type ModelId,
   type PredictionResult as Result,
@@ -78,7 +79,7 @@ export function PredictionResult({
         {result.features
           .map(
             ({ key, value }) =>
-              `${id.models.features[key]} ${formatNumber(value, 1)}`
+              `${id.models.features[key]} ${formatNumber(value, FEATURE_DECIMALS[key])}`
           )
           .join(' · ')}
         {' · '}

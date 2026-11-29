@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-21T18:42:41",
+  "created_at": "2026-11-29T11:48:35",
   "seed": 42,
   "libraries": {
     "python": "3.10.6",
@@ -10,208 +10,219 @@
   "hardware": {
     "Laptop": "Lenovo LOQ 15IAX9",
     "CPU": "Intel Core i5-12450HX, 2.40 GHz",
-    "RAM": "12 GB DDR5 (11,7 GB dapat dipakai)",
-    "GPU": "Tidak dipakai (RTX 3050 tersedia, scikit-learn berjalan di CPU)",
+    "RAM": "12 GB DDR5",
+    "GPU": "Tidak dipakai (scikit-learn berjalan di CPU)",
     "Sistem": "Windows 11 Home, 64-bit"
   },
-  "feature_set": "A1",
+  "feature_set": "F4",
+  "feature_set_decision": {
+    "selected": "F4",
+    "rule_choice": "F1",
+    "manual_override": "F4"
+  },
   "features": [
     "Mean_R",
     "Mean_G",
-    "Mean_B"
+    "Mean_B",
+    "Lab_L",
+    "Lab_a",
+    "Lab_b",
+    "Lab_a_std",
+    "Lab_b_std",
+    "Yellow_frac"
   ],
   "test": {
-    "rows": 76,
-    "source_groups": 28
+    "rows": 103,
+    "source_groups": 37
   },
   "test_summary": {
     "C4.5": {
-      "akurasi": 0.723684,
-      "F1 makro": 0.703491,
-      "precision makro": 0.83415,
-      "recall makro": 0.675847,
-      "recall Normal": 0.45,
-      "recall Defisiensi N": 0.636364,
-      "recall Defisiensi Fe": 0.941176,
-      "F1 Normal": 0.62069,
-      "F1 Defisiensi N": 0.736842,
-      "F1 Defisiensi Fe": 0.752941
+      "akurasi": 0.699029,
+      "F1 makro": 0.705897,
+      "precision makro": 0.705638,
+      "recall makro": 0.755278,
+      "recall Normal": 0.866667,
+      "recall Defisiensi N": 0.92,
+      "recall Defisiensi Fe": 0.479167,
+      "F1 Normal": 0.753623,
+      "F1 Defisiensi N": 0.766667,
+      "F1 Defisiensi Fe": 0.597403
     },
     "SVM": {
-      "akurasi": 0.842105,
-      "F1 makro": 0.843131,
-      "precision makro": 0.858863,
-      "recall makro": 0.838057,
-      "recall Normal": 0.95,
-      "recall Defisiensi N": 0.681818,
-      "recall Defisiensi Fe": 0.882353,
-      "F1 Normal": 0.926829,
-      "F1 Defisiensi N": 0.769231,
-      "F1 Defisiensi Fe": 0.833333
+      "akurasi": 0.76699,
+      "F1 makro": 0.773412,
+      "precision makro": 0.817164,
+      "recall makro": 0.773889,
+      "recall Normal": 0.933333,
+      "recall Defisiensi N": 0.68,
+      "recall Defisiensi Fe": 0.708333,
+      "F1 Normal": 0.746667,
+      "F1 Defisiensi N": 0.809524,
+      "F1 Defisiensi Fe": 0.764045
     },
     "Naive Bayes": {
-      "akurasi": 0.631579,
-      "F1 makro": 0.636307,
-      "precision makro": 0.634543,
-      "recall makro": 0.665954,
-      "recall Normal": 0.8,
-      "recall Defisiensi N": 0.727273,
-      "recall Defisiensi Fe": 0.470588,
-      "F1 Normal": 0.680851,
-      "F1 Defisiensi N": 0.666667,
-      "F1 Defisiensi Fe": 0.561404
+      "akurasi": 0.718447,
+      "F1 makro": 0.721755,
+      "precision makro": 0.722193,
+      "recall makro": 0.739444,
+      "recall Normal": 0.833333,
+      "recall Defisiensi N": 0.76,
+      "recall Defisiensi Fe": 0.625,
+      "F1 Normal": 0.714286,
+      "F1 Defisiensi N": 0.745098,
+      "F1 Defisiensi Fe": 0.705882
     },
     "Random Forest": {
-      "akurasi": 0.815789,
-      "F1 makro": 0.815629,
-      "precision makro": 0.869875,
-      "recall makro": 0.790998,
-      "recall Normal": 0.75,
-      "recall Defisiensi N": 0.681818,
-      "recall Defisiensi Fe": 0.941176,
-      "F1 Normal": 0.857143,
-      "F1 Defisiensi N": 0.769231,
-      "F1 Defisiensi Fe": 0.820513
+      "akurasi": 0.776699,
+      "F1 makro": 0.784071,
+      "precision makro": 0.817443,
+      "recall makro": 0.778889,
+      "recall Normal": 0.866667,
+      "recall Defisiensi N": 0.72,
+      "recall Defisiensi Fe": 0.75,
+      "F1 Normal": 0.732394,
+      "F1 Defisiensi N": 0.837209,
+      "F1 Defisiensi Fe": 0.782609
     }
   },
   "bootstrap_95ci": {
     "C4.5|F1 makro": {
-      "estimate": 0.7034909789687199,
-      "low": 0.4916334288834289,
-      "high": 0.8249206349206349
+      "estimate": 0.7058974841583537,
+      "low": 0.5129825474924603,
+      "high": 0.8372686695429513
     },
     "C4.5|Akurasi": {
-      "estimate": 0.7236842105263158,
-      "low": 0.5714285714285714,
-      "high": 0.8571886446886444
+      "estimate": 0.6990291262135923,
+      "low": 0.5293976244343892,
+      "high": 0.8404675251959685
     },
     "C4.5|Recall Normal": {
-      "estimate": 0.45,
-      "low": 0.23076923076923078,
-      "high": 0.6666666666666666
+      "estimate": 0.8666666666666667,
+      "low": 0.7272727272727273,
+      "high": 1.0
     },
     "C4.5|Recall Defisiensi N": {
-      "estimate": 0.6363636363636364,
+      "estimate": 0.92,
       "low": NaN,
       "high": NaN
     },
     "C4.5|Recall Defisiensi Fe": {
-      "estimate": 0.9411764705882353,
-      "low": 0.8181818181818182,
-      "high": 1.0
+      "estimate": 0.4791666666666667,
+      "low": 0.2222222222222222,
+      "high": 0.74
     },
     "SVM|F1 makro": {
-      "estimate": 0.8431311236189285,
-      "low": 0.6312342613813202,
-      "high": 0.951499201357692
+      "estimate": 0.7734118066702337,
+      "low": 0.5095800392038422,
+      "high": 0.9087151376894635
     },
     "SVM|Akurasi": {
-      "estimate": 0.8421052631578947,
-      "low": 0.6986172137503232,
-      "high": 0.9558823529411765
+      "estimate": 0.7669902912621359,
+      "low": 0.6122448979591837,
+      "high": 0.9117647058823529
     },
     "SVM|Recall Normal": {
-      "estimate": 0.95,
-      "low": 0.896551724137931,
+      "estimate": 0.9333333333333333,
+      "low": 0.8285714285714286,
       "high": 1.0
     },
     "SVM|Recall Defisiensi N": {
-      "estimate": 0.6818181818181818,
+      "estimate": 0.68,
       "low": NaN,
       "high": NaN
     },
     "SVM|Recall Defisiensi Fe": {
-      "estimate": 0.8823529411764706,
-      "low": 0.6782738095238101,
-      "high": 1.0
+      "estimate": 0.7083333333333334,
+      "low": 0.47496710526315794,
+      "high": 0.956567028985507
     },
     "Naive Bayes|F1 makro": {
-      "estimate": 0.6363070797561279,
-      "low": 0.47232307020417086,
-      "high": 0.7478723298559364
+      "estimate": 0.7217553688141924,
+      "low": 0.5159966347803956,
+      "high": 0.8657461920140677
     },
     "Naive Bayes|Akurasi": {
-      "estimate": 0.631578947368421,
-      "low": 0.5180722891566265,
-      "high": 0.7656808035714283
+      "estimate": 0.7184466019417476,
+      "low": 0.5612125691398054,
+      "high": 0.870375816993464
     },
     "Naive Bayes|Recall Normal": {
-      "estimate": 0.8,
-      "low": 0.6248511904761908,
-      "high": 0.9473684210526315
+      "estimate": 0.8333333333333334,
+      "low": 0.6060606060606061,
+      "high": 1.0
     },
     "Naive Bayes|Recall Defisiensi N": {
-      "estimate": 0.7272727272727273,
+      "estimate": 0.76,
       "low": NaN,
       "high": NaN
     },
     "Naive Bayes|Recall Defisiensi Fe": {
-      "estimate": 0.47058823529411764,
-      "low": 0.34375,
-      "high": 0.6666666666666666
+      "estimate": 0.625,
+      "low": 0.38881578947368434,
+      "high": 0.863667076167076
     },
     "Random Forest|F1 makro": {
-      "estimate": 0.8156288156288157,
-      "low": 0.6044318181818182,
-      "high": 0.9426704014939304
+      "estimate": 0.7840707880583128,
+      "low": 0.550532939378254,
+      "high": 0.9245686272644104
     },
     "Random Forest|Akurasi": {
-      "estimate": 0.8157894736842105,
-      "low": 0.6712328767123288,
-      "high": 0.9473684210526315
+      "estimate": 0.7766990291262136,
+      "low": 0.6153703703703705,
+      "high": 0.9215849673202613
     },
     "Random Forest|Recall Normal": {
-      "estimate": 0.75,
-      "low": 0.59375,
+      "estimate": 0.8666666666666667,
+      "low": 0.7272727272727273,
       "high": 1.0
     },
     "Random Forest|Recall Defisiensi N": {
-      "estimate": 0.6818181818181818,
+      "estimate": 0.72,
       "low": NaN,
       "high": NaN
     },
     "Random Forest|Recall Defisiensi Fe": {
-      "estimate": 0.9411764705882353,
-      "low": 0.8181818181818182,
-      "high": 1.0
+      "estimate": 0.75,
+      "low": 0.49980158730158764,
+      "high": 0.96875
     }
   },
   "paired_test_difference": {
     "SVM - C4.5": {
-      "estimate": 0.13964014465020858,
-      "low": 0.040272679617488635,
-      "high": 0.24135379176155097,
-      "share_positive": 0.9965
+      "estimate": 0.06751432251187994,
+      "low": -0.16873481296520867,
+      "high": 0.28130217647101,
+      "share_positive": 0.7245
     },
     "Naive Bayes - C4.5": {
-      "estimate": -0.06718389921259205,
-      "low": -0.2286396981511793,
-      "high": 0.1051170660100792,
-      "share_positive": 0.2215
+      "estimate": 0.015857884655838705,
+      "low": -0.18611710427123654,
+      "high": 0.21954165141122506,
+      "share_positive": 0.554
     },
     "Random Forest - C4.5": {
-      "estimate": 0.1121378366600958,
-      "low": 0.04275714890090733,
-      "high": 0.2276895834157895,
-      "share_positive": 1.0
+      "estimate": 0.07817330389995902,
+      "low": -0.12109072845454649,
+      "high": 0.2765762547533753,
+      "share_positive": 0.7905
     }
   },
   "selection_rule": {
     "primary": "C4.5",
-    "best_model": "SVM",
-    "gap_to_best": 0.13964014465020858,
-    "recall_n": 0.6363636363636364,
-    "recall_fe": 0.9411764705882353,
+    "best_model": "Random Forest",
+    "gap_to_best": 0.07817330389995902,
+    "recall_n": 0.92,
+    "recall_fe": 0.4791666666666667,
     "margin": 0.05,
     "min_recall": 0.7,
     "all_conditions_met": false,
     "thresholds_confirmed_with_supervisor": false
   },
   "external_accuracy": {
-    "C4.5": 0.0,
-    "SVM": 0.0,
-    "Naive Bayes": 1.0,
-    "Random Forest": 0.0
+    "C4.5": 0.575,
+    "SVM": 0.5,
+    "Naive Bayes": 0.375,
+    "Random Forest": 0.45
   },
-  "active_version": "c45-0.1.0"
+  "active_version": "c45-0.2.0"
 }

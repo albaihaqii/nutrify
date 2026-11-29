@@ -1,0 +1,4 @@
+fitur,ambang_t,gain,split_info,gain_ratio,gain >= rata-rata,terpilih,n_kiri,n_kanan
+Mean_R,144.55,0.439318,0.923575,0.475671,True,True,225,84
+Mean_G,151.65,0.263827,0.987369,0.267202,True,False,192,117
+Mean_B,69.15,0.072712,0.96415,0.075416,False,False,188,121

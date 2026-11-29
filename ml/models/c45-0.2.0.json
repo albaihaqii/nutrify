@@ -1,0 +1,216 @@
+{
+  "format": "c45-tree",
+  "format_version": 1,
+  "version": "c45-0.2.0",
+  "features": [
+    "Mean_R",
+    "Mean_G",
+    "Mean_B",
+    "Lab_L",
+    "Lab_a",
+    "Lab_b",
+    "Lab_a_std",
+    "Lab_b_std",
+    "Yellow_frac"
+  ],
+  "classes": [
+    "normal",
+    "n_deficiency",
+    "fe_deficiency"
+  ],
+  "params": {
+    "max_depth": 4,
+    "min_samples_leaf": 5,
+    "confidence_factor": 0.4,
+    "class_weight": "balanced"
+  },
+  "n_leaves": 8,
+  "depth": 4,
+  "tree": {
+    "leaf": false,
+    "feature": "Yellow_frac",
+    "threshold": 0.05365,
+    "gain": 0.6620923422748108,
+    "gain_ratio": 0.6841383931076349,
+    "samples": 309,
+    "distribution": {
+      "normal": 109,
+      "n_deficiency": 72,
+      "fe_deficiency": 128
+    },
+    "left": {
+      "leaf": false,
+      "feature": "Lab_a",
+      "threshold": -21.15,
+      "gain": 0.17096102885728037,
+      "gain_ratio": 0.1746861654333428,
+      "samples": 213,
+      "distribution": {
+        "normal": 107,
+        "n_deficiency": 1,
+        "fe_deficiency": 105
+      },
+      "left": {
+        "leaf": false,
+        "feature": "Mean_R",
+        "threshold": 125.85,
+        "gain": 0.07648131069141217,
+        "gain_ratio": 0.11222141248871632,
+        "samples": 84,
+        "distribution": {
+          "normal": 66,
+          "n_deficiency": 1,
+          "fe_deficiency": 17
+        },
+        "left": {
+          "leaf": true,
+          "class": "normal",
+          "samples": 68,
+          "distribution": {
+            "normal": 58,
+            "n_deficiency": 1,
+            "fe_deficiency": 9
+          },
+          "confidence": 0.8529411764705882
+        },
+        "right": {
+          "leaf": false,
+          "feature": "Lab_a",
+          "threshold": -23.35,
+          "gain": 0.20588825948439116,
+          "gain_ratio": 0.2193993011902684,
+          "samples": 16,
+          "distribution": {
+            "normal": 8,
+            "n_deficiency": 0,
+            "fe_deficiency": 8
+          },
+          "left": {
+            "leaf": true,
+            "class": "normal",
+            "samples": 10,
+            "distribution": {
+              "normal": 7,
+              "n_deficiency": 0,
+              "fe_deficiency": 3
+            },
+            "confidence": 0.7
+          },
+          "right": {
+            "leaf": true,
+            "class": "fe_deficiency",
+            "samples": 6,
+            "distribution": {
+              "normal": 1,
+              "n_deficiency": 0,
+              "fe_deficiency": 5
+            },
+            "confidence": 0.8333333333333334
+          }
+        }
+      },
+      "right": {
+        "leaf": false,
+        "feature": "Mean_R",
+        "threshold": 110.45,
+        "gain": 0.19584794752849521,
+        "gain_ratio": 0.19807910536968015,
+        "samples": 129,
+        "distribution": {
+          "normal": 41,
+          "n_deficiency": 0,
+          "fe_deficiency": 88
+        },
+        "left": {
+          "leaf": false,
+          "feature": "Lab_b_std",
+          "threshold": 7.640000000000001,
+          "gain": 0.1590793705645226,
+          "gain_ratio": 0.33757827958877823,
+          "samples": 54,
+          "distribution": {
+            "normal": 32,
+            "n_deficiency": 0,
+            "fe_deficiency": 22
+          },
+          "left": {
+            "leaf": true,
+            "class": "normal",
+            "samples": 48,
+            "distribution": {
+              "normal": 32,
+              "n_deficiency": 0,
+              "fe_deficiency": 16
+            },
+            "confidence": 0.6666666666666666
+          },
+          "right": {
+            "leaf": true,
+            "class": "fe_deficiency",
+            "samples": 6,
+            "distribution": {
+              "normal": 0,
+              "n_deficiency": 0,
+              "fe_deficiency": 6
+            },
+            "confidence": 1.0
+          }
+        },
+        "right": {
+          "leaf": true,
+          "class": "fe_deficiency",
+          "samples": 75,
+          "distribution": {
+            "normal": 9,
+            "n_deficiency": 0,
+            "fe_deficiency": 66
+          },
+          "confidence": 0.88
+        }
+      }
+    },
+    "right": {
+      "leaf": false,
+      "feature": "Lab_a_std",
+      "threshold": 7.005000000000001,
+      "gain": 0.5966900559268844,
+      "gain_ratio": 0.9384237174426128,
+      "samples": 96,
+      "distribution": {
+        "normal": 2,
+        "n_deficiency": 71,
+        "fe_deficiency": 23
+      },
+      "left": {
+        "leaf": true,
+        "class": "n_deficiency",
+        "samples": 72,
+        "distribution": {
+          "normal": 0,
+          "n_deficiency": 71,
+          "fe_deficiency": 1
+        },
+        "confidence": 0.9861111111111112
+      },
+      "right": {
+        "leaf": true,
+        "class": "fe_deficiency",
+        "samples": 24,
+        "distribution": {
+          "normal": 2,
+          "n_deficiency": 0,
+          "fe_deficiency": 22
+        },
+        "confidence": 0.9166666666666666
+      }
+    }
+  },
+  "meta": {
+    "feature_set": "F4",
+    "class_weight": "balanced",
+    "trained_rows": 309,
+    "trained_groups": 129,
+    "seed": 42,
+    "created_at": "2026-11-29T11:48:35"
+  }
+}

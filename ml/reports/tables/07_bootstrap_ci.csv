@@ -1,21 +1,21 @@
 model,metrik,estimate,low,high
-C4.5,F1 makro,0.7035,0.4916,0.8249
-C4.5,Akurasi,0.7237,0.5714,0.8572
-C4.5,Recall Normal,0.45,0.2308,0.6667
-C4.5,Recall Defisiensi N,0.6364,,
-C4.5,Recall Defisiensi Fe,0.9412,0.8182,1.0
-SVM,F1 makro,0.8431,0.6312,0.9515
-SVM,Akurasi,0.8421,0.6986,0.9559
-SVM,Recall Normal,0.95,0.8966,1.0
-SVM,Recall Defisiensi N,0.6818,,
-SVM,Recall Defisiensi Fe,0.8824,0.6783,1.0
-Naive Bayes,F1 makro,0.6363,0.4723,0.7479
-Naive Bayes,Akurasi,0.6316,0.5181,0.7657
-Naive Bayes,Recall Normal,0.8,0.6249,0.9474
-Naive Bayes,Recall Defisiensi N,0.7273,,
-Naive Bayes,Recall Defisiensi Fe,0.4706,0.3438,0.6667
-Random Forest,F1 makro,0.8156,0.6044,0.9427
-Random Forest,Akurasi,0.8158,0.6712,0.9474
-Random Forest,Recall Normal,0.75,0.5938,1.0
-Random Forest,Recall Defisiensi N,0.6818,,
-Random Forest,Recall Defisiensi Fe,0.9412,0.8182,1.0
+C4.5,F1 makro,0.7059,0.513,0.8373
+C4.5,Akurasi,0.699,0.5294,0.8405
+C4.5,Recall Normal,0.8667,0.7273,1.0
+C4.5,Recall Defisiensi N,0.92,,
+C4.5,Recall Defisiensi Fe,0.4792,0.2222,0.74
+SVM,F1 makro,0.7734,0.5096,0.9087
+SVM,Akurasi,0.767,0.6122,0.9118
+SVM,Recall Normal,0.9333,0.8286,1.0
+SVM,Recall Defisiensi N,0.68,,
+SVM,Recall Defisiensi Fe,0.7083,0.475,0.9566
+Naive Bayes,F1 makro,0.7218,0.516,0.8657
+Naive Bayes,Akurasi,0.7184,0.5612,0.8704
+Naive Bayes,Recall Normal,0.8333,0.6061,1.0
+Naive Bayes,Recall Defisiensi N,0.76,,
+Naive Bayes,Recall Defisiensi Fe,0.625,0.3888,0.8637
+Random Forest,F1 makro,0.7841,0.5505,0.9246
+Random Forest,Akurasi,0.7767,0.6154,0.9216
+Random Forest,Recall Normal,0.8667,0.7273,1.0
+Random Forest,Recall Defisiensi N,0.72,,
+Random Forest,Recall Defisiensi Fe,0.75,0.4998,0.9688

@@ -1,5 +1,5 @@
 ,akurasi
-C4.5,0.0
-SVM,0.0
-Naive Bayes,1.0
-Random Forest,0.0
+C4.5,0.575
+SVM,0.5
+Naive Bayes,0.375
+Random Forest,0.45

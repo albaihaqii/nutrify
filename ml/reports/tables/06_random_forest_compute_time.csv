@@ -1,6 +1,9 @@
 pengukuran,nilai,simpangan_baku,satuan
-Praproses per citra,7.935,6.155,ms
-Pelatihan model akhir,0.3939,0.0219,detik
-Penalaan A1 (27 konfigurasi x 15 lipatan),161.7308,,detik
-Penalaan A2 (27 konfigurasi x 15 lipatan),132.6602,,detik
-Prediksi per sampel,8.3672,0.3076,ms
+Praproses per citra,10.309,7.694,ms
+Pelatihan model akhir,0.2624,0.0178,detik
+Penalaan F0 (27 konfigurasi x 15 lipatan),145.0412,,detik
+Penalaan F1 (27 konfigurasi x 15 lipatan),125.2887,,detik
+Penalaan F2 (27 konfigurasi x 15 lipatan),117.0564,,detik
+Penalaan F3 (27 konfigurasi x 15 lipatan),114.1793,,detik
+Penalaan F4 (27 konfigurasi x 15 lipatan),121.6253,,detik
+Prediksi per sampel,4.8264,0.0896,ms

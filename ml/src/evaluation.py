@@ -21,14 +21,14 @@ from sklearn.metrics import (
 from sklearn.preprocessing import label_binarize
 
 from . import c45
+from . import preprocessing as pp
 
 CLASSES = ("normal", "n_deficiency", "fe_deficiency")
 CLASS_LABEL_ID = {"normal": "Normal", "n_deficiency": "Defisiensi N", "fe_deficiency": "Defisiensi Fe"}
 CLASS_COLORS = {"normal": "#009E73", "n_deficiency": "#E69F00", "fe_deficiency": "#CC79A7"}
-FEATURE_SETS = {
-    "A1": ["Mean_R", "Mean_G", "Mean_B"],
-    "A2": ["Mean_R", "Mean_G", "Mean_B", "Lab_L", "Lab_a", "Lab_b"],
-}
+# Himpunan fitur F0 sampai F4 (definisi di preprocessing.py).
+FEATURE_SETS = {name: list(columns) for name, columns in pp.FEATURE_SETS.items()}
+SET_COLORS = {"F0": "#4C78A8", "F1": "#F58518", "F2": "#54A24B", "F3": "#B279A2", "F4": "#E45756"}
 FOLD_COLUMNS = ("fold_r1", "fold_r2", "fold_r3")
 SEED = 42
 
@@ -206,6 +206,33 @@ def select_best_config(summary: pd.DataFrame, decimals: int = 4) -> pd.Series:
     return ranked.iloc[0].drop("_f1")
 
 
+def select_feature_set(best: dict, feature_sets: dict | None = None) -> tuple[str, pd.DataFrame]:
+    """Aturan satu simpangan baku: pilih himpunan fitur TERKECIL yang rata-rata F1 makro validasinya
+    tidak lebih rendah dari (F1 terbaik - SD himpunan terbaik).
+
+    `best` memetakan nama himpunan ke baris konfigurasi terbaiknya (hasil select_best_config).
+    Bila jumlah fitur sama, himpunan dengan F1 lebih tinggi dipilih. Aturan ditetapkan sebelum
+    melihat hasil: himpunan yang lebih besar hanya menggantikan yang kecil bila benar-benar lebih baik.
+    """
+    feature_sets = feature_sets or FEATURE_SETS
+    best_name = max(best, key=lambda n: best[n]["val_f1_mean"])
+    threshold = float(best[best_name]["val_f1_mean"] - best[best_name]["val_f1_sd"])
+    table = pd.DataFrame(
+        {
+            name: {
+                "jumlah_fitur": len(feature_sets[name]),
+                "F1_makro_validasi": best[name]["val_f1_mean"],
+                "SD": best[name]["val_f1_sd"],
+                "lolos_batas": bool(best[name]["val_f1_mean"] >= threshold),
+            }
+            for name in best
+        }
+    ).T
+    eligible = table[table["lolos_batas"]]
+    ordered = eligible.sort_values(["jumlah_fitur", "F1_makro_validasi"], ascending=[True, False], kind="stable")
+    return str(ordered.index[0]), table.assign(batas_F1=round(threshold, 4))
+
+
 def params_of(row: pd.Series) -> dict:
     depth = None if pd.isna(row["max_depth"]) else int(row["max_depth"])
     cf = None if pd.isna(row["confidence_factor"]) else float(row["confidence_factor"])
@@ -348,20 +375,28 @@ def time_single_predictions(predict_one: Callable[[int], object], n_samples: int
 
 # ------------------------------------------------------------------ plots
 def plot_confusion(counts: np.ndarray, axes=None, title: str = ""):
+    """Dua matriks konfusi berdampingan: jumlah dan proporsi per kelas sebenarnya."""
     if axes is None:
-        _, axes = plt.subplots(1, 2, figsize=(10, 4.2))
-    labels = [CLASS_LABEL_ID[c] for c in CLASSES]
+        fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.4), gridspec_kw={"wspace": 0.55})
+        if title:
+            fig.suptitle(title, fontsize=13, y=1.0)
+    labels = [CLASS_LABEL_ID[c].replace(" ", "\n") for c in CLASSES]
     normalized = counts / np.maximum(counts.sum(axis=1, keepdims=True), 1)
-    for ax, matrix, fmt, sub in ((axes[0], counts, "d", "Jumlah"), (axes[1], normalized, ".2f", "Dinormalisasi per kelas sebenarnya")):
-        image = ax.imshow(matrix, cmap="Blues", vmin=0, vmax=matrix.max() if matrix.max() > 0 else 1)
-        ax.set_xticks(range(3), labels, rotation=20)
-        ax.set_yticks(range(3), labels)
-        ax.set_xlabel("Prediksi")
-        ax.set_ylabel("Sebenarnya")
-        ax.set_title(f"{title} {sub}".strip())
+    for ax, matrix, fmt, sub in ((axes[0], counts, "d", "Jumlah"), (axes[1], normalized, ".2f", "Proporsi per kelas sebenarnya")):
+        ax.imshow(matrix, cmap="Blues", vmin=0, vmax=matrix.max() if matrix.max() > 0 else 1)
+        ax.set_xticks(range(3), labels, fontsize=10)
+        ax.set_yticks(range(3), labels, fontsize=10)
+        ax.set_xlabel("Prediksi", fontsize=11, labelpad=8)
+        ax.set_ylabel("Sebenarnya", fontsize=11, labelpad=8)
+        ax.set_title(sub, fontsize=11, pad=10)
+        ax.set_xticks(np.arange(-0.5, 3, 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, 3, 1), minor=True)
+        ax.grid(which="minor", color="white", linewidth=2)
+        ax.tick_params(which="minor", length=0)
         threshold = matrix.max() / 2 if matrix.max() > 0 else 0.5
         for i, j in itertools.product(range(3), range(3)):
-            ax.text(j, i, format(matrix[i, j], fmt), ha="center", va="center", color="white" if matrix[i, j] > threshold else "black")
+            ax.text(j, i, format(matrix[i, j], fmt), ha="center", va="center", fontsize=13,
+                    color="white" if matrix[i, j] > threshold else "black")
     return axes
 
 

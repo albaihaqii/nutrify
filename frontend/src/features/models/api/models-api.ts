@@ -52,6 +52,15 @@ const FEATURE_ORDER: readonly FeatureKey[] = [
   'lab_l',
   'lab_a',
   'lab_b',
+  'norm_r',
+  'norm_g',
+  'ratio_gr',
+  'exgr',
+  'lab_c',
+  'lab_h',
+  'lab_a_std',
+  'lab_b_std',
+  'yellow_frac',
 ]
 
 export function toReport(dto: ReportDto): ModelReport {

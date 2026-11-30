@@ -128,7 +128,11 @@ export const id = {
       },
       empty: 'Belum ada pengamatan.',
     },
-    models: { title: 'Akurasi Model' },
+    models: {
+      title: 'Akurasi Model',
+      testNote: 'Pada data uji ({count} citra)',
+      metrics: { accuracy: 'Akurasi', f1: 'F1 makro' },
+    },
     noData: 'Belum ada data',
   },
   live: {

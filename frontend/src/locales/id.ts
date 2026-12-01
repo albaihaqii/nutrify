@@ -111,6 +111,11 @@ export const id = {
       empty: 'Tidak ada peringatan aktif.',
       open: '{count} aktif',
       more: '{count} peringatan lain masih aktif.',
+      filterAll: 'Semua',
+      filterEmpty: 'Tidak ada peringatan pada tingkat ini.',
+      scrollHint: 'Gulir untuk melihat semua',
+      allShown: 'Semua peringatan aktif sudah ditampilkan.',
+      noOthers: 'Tidak ada peringatan lain',
     },
     observations: {
       title: 'Pengamatan Terbaru',
@@ -671,7 +676,9 @@ export const id = {
   },
   alerts: {
     acknowledge: 'Tandai dilihat',
+    acknowledgeAll: 'Tandai semua',
     seen: 'Sudah dilihat',
+    kinds: { sensor: 'Sensor', plant: 'Tanaman', camera: 'Kamera' },
     errors: { acknowledge: 'Peringatan tidak dapat ditandai. Coba lagi.' },
     messages: {
       fallback: 'Ada kondisi yang perlu diperhatikan',

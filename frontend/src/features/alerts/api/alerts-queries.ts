@@ -21,3 +21,14 @@ export function useAcknowledgeAlert() {
     onError: () => toast.error(id.alerts.errors.acknowledge),
   })
 }
+
+export function useAcknowledgeAlerts() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (alertIds: number[]) =>
+      Promise.all(alertIds.map((alertId) => acknowledgeAlert(alertId))),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['alerts'] }),
+    onError: () => toast.error(id.alerts.errors.acknowledge),
+  })
+}

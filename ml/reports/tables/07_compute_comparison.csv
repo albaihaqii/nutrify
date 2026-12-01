@@ -1,5 +1,5 @@
 ,pelatihan model akhir (detik),penalaan himpunan terpilih (detik),penalaan seluruh himpunan (detik),prediksi per sampel (ms),pelatihan ulang notebook ini (detik),praproses per citra (ms),total per citra (ms)
-C4.5,0.0151,27.5709,105.6756,0.0008,0.0721,10.309,10.3098
-SVM,0.0067,23.5029,131.0255,0.4998,0.0127,10.309,10.8088
-Naive Bayes,0.0016,0.2343,1.1602,0.0846,0.005,10.309,10.3936
-Random Forest,0.2624,121.6253,623.1908,4.8264,1.3421,10.309,15.1354
+C4.5,0.0151,27.5709,105.6756,0.0008,0.1438,10.32,10.3208
+SVM,0.0067,23.5029,131.0255,0.4998,0.0131,10.32,10.8198
+Naive Bayes,0.0016,0.2343,1.1602,0.0846,0.0053,10.32,10.4046
+Random Forest,0.2624,121.6253,623.1908,4.8264,0.8126,10.32,15.1464

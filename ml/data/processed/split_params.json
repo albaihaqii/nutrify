@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-29T09:29:59",
-  "features_sha1": "dd7c4fe1186bedc5a92778fae85010e0eddf0982",
+  "created_at": "2026-12-01T21:20:09",
+  "features_sha1": "39707b438256b11b58308a4b48232ae7e4da1c8a",
   "sklearn": "1.5.2",
   "strategy": "holdout",
   "seed": 42,

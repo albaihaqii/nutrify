@@ -5,7 +5,7 @@
       "version": "c45-0.2.0",
       "algorithm": "c45",
       "role": "primary",
-      "trained_at": "2026-11-29T11:48:35",
+      "trained_at": "2026-12-01T21:20:48",
       "artifact": "c45-0.2.0.json",
       "features": [
         "Mean_R",
@@ -97,7 +97,7 @@
       "version": "svm-0.2.0",
       "algorithm": "svm",
       "role": "comparator",
-      "trained_at": "2026-11-29T11:48:35",
+      "trained_at": "2026-12-01T21:20:48",
       "artifact": "svm-0.2.0.joblib",
       "features": [
         "Mean_R",
@@ -189,7 +189,7 @@
       "version": "naive-bayes-0.2.0",
       "algorithm": "naive-bayes",
       "role": "comparator",
-      "trained_at": "2026-11-29T11:48:35",
+      "trained_at": "2026-12-01T21:20:48",
       "artifact": "naive-bayes-0.2.0.joblib",
       "features": [
         "Mean_R",
@@ -279,7 +279,7 @@
       "version": "random-forest-0.2.0",
       "algorithm": "random-forest",
       "role": "comparator",
-      "trained_at": "2026-11-29T11:48:35",
+      "trained_at": "2026-12-01T21:20:48",
       "artifact": "random-forest-0.2.0.joblib",
       "features": [
         "Mean_R",

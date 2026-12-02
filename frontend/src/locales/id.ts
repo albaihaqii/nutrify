@@ -103,7 +103,9 @@ export const id = {
     },
     advisor: {
       title: 'Saran Penasihat Terbaru',
-      empty: 'Belum ada saran dari Penasihat.',
+      empty: 'Belum ada saran',
+      emptyHint:
+        'Saran dibuat otomatis saat ada lubang bermasalah atau pembacaan sensor di luar rentang ideal.',
       viewAll: 'Semua saran',
     },
     alerts: {
@@ -192,11 +194,11 @@ export const id = {
       } as Record<string, string>,
       empty: 'Belum ada hasil model pembanding.',
       emptyHint:
-        'Aktifkan Pemeriksaan model pembanding di Pengaturan dan pastikan kamera menyala.',
+        'Saran dibuat otomatis saat ada lubang bermasalah atau pembacaan sensor di luar rentang ideal.',
     },
     advisor: {
       title: 'Penasihat',
-      empty: 'Belum ada saran dari Penasihat.',
+      empty: 'Belum ada saran',
     },
   },
   plants: {
@@ -702,6 +704,8 @@ export const id = {
       sourceRules: 'Aturan Cadangan',
       about: '{target} · {time}',
       cause: 'Dugaan penyebab:',
+      causeLabel: 'Dugaan penyebab',
+      stepsLabel: 'Langkah yang disarankan',
       note: 'Ini saran, bukan tindakan otomatis.',
     },
     fallbackBanner: {

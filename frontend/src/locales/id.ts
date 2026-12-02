@@ -97,6 +97,8 @@ export const id = {
     },
     daily: {
       title: 'Kondisi Tanaman per Hari',
+      subtitle: '7 hari terakhir · 6 lubang tanam',
+      today: 'Hari ini',
       ariaLabel:
         'Diagram batang bertumpuk jumlah lubang per status selama 7 hari',
       empty: 'Belum ada riwayat kondisi tanaman.',

@@ -165,7 +165,7 @@ function AlertsBody({ rows, total }: { rows: AlertItem[]; total: number }) {
       </div>
 
       <div className='relative min-h-0 flex-1'>
-        <div className='flex max-h-[340px] min-h-0 flex-col overflow-y-auto pr-0.5'>
+        <div className='absolute inset-0 flex flex-col overflow-y-auto pr-0.5'>
           {shown.length === 0 ? (
             <p className='py-6 text-center text-sm text-muted-foreground'>
               {id.dashboard.alerts.filterEmpty}

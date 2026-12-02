@@ -8,8 +8,14 @@ export function AdvisorCard() {
     <LatestAdviceCard
       title={id.dashboard.advisor.title}
       emptyTitle={id.dashboard.advisor.empty}
+      emptyDescription={id.dashboard.advisor.emptyHint}
+      compact
       action={
-        <Button asChild variant='outline' className='h-8 px-2.5 text-[13px]'>
+        <Button
+          asChild
+          variant='ghost'
+          className='-me-2 h-8 px-2 text-xs font-semibold text-primary'
+        >
           <Link to='/advisor'>{id.dashboard.advisor.viewAll}</Link>
         </Button>
       }

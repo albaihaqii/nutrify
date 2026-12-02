@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import { Sparkles } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { EmptyState } from '@/components/empty-state'
@@ -9,6 +10,9 @@ import { AdviceBody } from './advice-body'
 interface LatestAdviceCardProps {
   title: string
   emptyTitle: string
+  emptyDescription?: string
+  /** Fixed-height layout for the Dashboard, where the text is clamped. */
+  compact?: boolean
   /** Extra controls at the right of the title, such as a link. */
   action?: ReactNode
 }
@@ -24,10 +28,32 @@ function AdviceSkeleton() {
   )
 }
 
+function CompactEmpty({
+  title,
+  description,
+}: {
+  title: string
+  description?: string
+}) {
+  return (
+    <div className='flex min-h-0 flex-1 flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed p-5 text-center'>
+      <span className='inline-flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary'>
+        <Sparkles aria-hidden='true' className='size-[22px]' />
+      </span>
+      <p className='font-semibold'>{title}</p>
+      {description && (
+        <p className='max-w-[260px] text-muted-foreground'>{description}</p>
+      )}
+    </div>
+  )
+}
+
 /** The newest advice, for the Dashboard and the Live page. */
 export function LatestAdviceCard({
   title,
   emptyTitle,
+  emptyDescription,
+  compact = false,
   action,
 }: LatestAdviceCardProps) {
   const query = useLatestAdvice()
@@ -44,12 +70,19 @@ export function LatestAdviceCard({
         skeleton={<AdviceSkeleton />}
         empty={{
           when: (advice) => advice === null,
-          view: (
-            <EmptyState fill title={emptyTitle} className='min-h-[200px]' />
+          view: compact ? (
+            <CompactEmpty title={emptyTitle} description={emptyDescription} />
+          ) : (
+            <EmptyState
+              fill
+              title={emptyTitle}
+              description={emptyDescription}
+              className='min-h-[200px]'
+            />
           ),
         }}
       >
-        {(advice) => advice && <AdviceBody advice={advice} />}
+        {(advice) => advice && <AdviceBody advice={advice} compact={compact} />}
       </QueryBoundary>
     </Card>
   )

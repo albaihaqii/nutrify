@@ -93,7 +93,7 @@ class PipelineConfig:
 
     resize: int = 256
     blur_kernel: int = 5
-    morphology_size: int = 5
+    morphology_size: int = 9
     segmentation_channel: str = "a"
     component_rule: str = "largest"
     min_component_ratio: float = 0.05

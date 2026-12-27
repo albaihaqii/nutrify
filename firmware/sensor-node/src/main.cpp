@@ -24,7 +24,7 @@ OneWire oneWire(PIN_TEMPERATURE);
 DallasTemperature temperatureSensor(&oneWire);
 
 // ---------------------------------------------------------------------------
-// LCD 16x2 through a PCF8574 I2C module (direct driver, no extra library)
+// LCD 16x2 lewat modul I2C PCF8574 (driver langsung, tanpa pustaka tambahan)
 // ---------------------------------------------------------------------------
 constexpr uint8_t LCD_BACKLIGHT = 0x08;
 constexpr uint8_t LCD_ENABLE = 0x04;
@@ -75,10 +75,10 @@ void lcdInit() {
   delay(1);
   lcdPulse(0x20);
   delay(1);
-  lcdCommand(0x28);  // 4-bit, 2 lines, 5x8 font
-  lcdCommand(0x0C);  // display on, cursor off
-  lcdCommand(0x06);  // auto-increment
-  lcdCommand(0x01);  // clear
+  lcdCommand(0x28);  // mode 4-bit, 2 baris, font 5x8
+  lcdCommand(0x0C);  // layar menyala, kursor mati
+  lcdCommand(0x06);  // kursor maju otomatis
+  lcdCommand(0x01);  // bersihkan layar
   delay(5);
 }
 
@@ -118,23 +118,29 @@ void lcdShow(const Reading &reading) {
 }
 
 // ---------------------------------------------------------------------------
-// Sensors
+// Sensor
 // ---------------------------------------------------------------------------
-// Trimmed mean of ADC_SAMPLES readings: sort, drop ADC_TRIM at each end, average the rest.
-float readAdcTrimmedMean(uint8_t pin) {
+float adcToVolts(float adc) { return adc * (ADC_VREF / ADC_MAX); }
+
+// Median dari ADC_SAMPLES pembacaan, dalam volt. Median mengabaikan lonjakan sesaat pada ADC ESP32.
+float readAdcMedianVolts(uint8_t pin) {
+  static_assert(ADC_SAMPLES % 2 == 0, "ADC_SAMPLES must be even");
   int samples[ADC_SAMPLES];
   for (uint8_t i = 0; i < ADC_SAMPLES; i++) {
     samples[i] = analogRead(pin);
-    delay(4);
+    delay(ADC_SAMPLE_INTERVAL_MS);
   }
   std::sort(samples, samples + ADC_SAMPLES);
-
-  long sum = 0;
-  for (uint8_t i = ADC_TRIM; i < ADC_SAMPLES - ADC_TRIM; i++) sum += samples[i];
-  return static_cast<float>(sum) / (ADC_SAMPLES - 2 * ADC_TRIM);
+  const float median = (samples[ADC_SAMPLES / 2 - 1] + samples[ADC_SAMPLES / 2]) / 2.0f;
+  return adcToVolts(median);
 }
 
-float adcToVolts(float adc) { return adc * (ADC_VREF / ADC_MAX); }
+// Rata-rata bergerak eksponensial (EMA): nilai pertama menjadi awalnya, nilai berikutnya dicampurkan.
+float smooth(float &average, bool &started, float value) {
+  average = started ? EMA_ALPHA * value + (1.0f - EMA_ALPHA) * average : value;
+  started = true;
+  return average;
+}
 
 float phFromVolts(float volts) {
   float ph;
@@ -149,17 +155,14 @@ float phFromVolts(float volts) {
 }
 
 float readPh(float &volts) {
-  static bool first = true;
-  static float smoothed = 0.0f;
+  static bool started = false;
+  static float average = 0.0f;
 
-  volts = adcToVolts(readAdcTrimmedMean(PIN_PH));
-  const float instant = phFromVolts(volts);
-  smoothed = first ? instant : smoothed * (1.0f - PH_SMOOTHING) + instant * PH_SMOOTHING;
-  first = false;
-  return smoothed;
+  volts = smooth(average, started, readAdcMedianVolts(PIN_PH));
+  return phFromVolts(volts);
 }
 
-// DFRobot polynomial for the TDS Meter V1.0, with temperature compensation.
+// Polinomial DFRobot untuk TDS Meter V1.0, dengan kompensasi suhu.
 float tdsFromVolts(float volts, float temperature) {
   if (volts < TDS_AIR_VOLTS) return 0.0f;
 
@@ -180,14 +183,16 @@ Reading readSensors() {
   reading.temperatureOk = readTemperature(reading.temperature);
   reading.ph = readPh(reading.phVolts);
 
-  reading.tdsVolts = adcToVolts(readAdcTrimmedMean(PIN_TDS));
-  // Without a valid temperature the compensation falls back to the 25 C reference.
+  static bool tdsStarted = false;
+  static float tdsAverage = 0.0f;
+  reading.tdsVolts = smooth(tdsAverage, tdsStarted, readAdcMedianVolts(PIN_TDS));
+  // Jika suhu tidak valid, kompensasi memakai suhu acuan 25 C.
   const float compensationTemperature =
       reading.temperatureOk ? reading.temperature : REFERENCE_TEMPERATURE;
   const float ppm = tdsFromVolts(reading.tdsVolts, compensationTemperature);
 
-  // Round exactly as the server stores it (ec: 3 decimals, tds_ppm = round(ec x 500)),
-  // so the LCD shows the same numbers as the dashboard.
+  // Pembulatan disamakan dengan penyimpanan di server (ec: 3 desimal, tds_ppm = round(ec x 500)),
+  // supaya angka di LCD sama dengan yang tampil di Dashboard.
   reading.ec = roundf(ppm / TDS_PPM_PER_MS_CM * 1000.0f) / 1000.0f;
   reading.tdsPpm = roundf(reading.ec * TDS_PPM_PER_MS_CM);
   return reading;
@@ -205,7 +210,7 @@ void printSerial(const Reading &reading) {
 }
 
 // ---------------------------------------------------------------------------
-// Network
+// Jaringan
 // ---------------------------------------------------------------------------
 void connectWifi() {
   WiFi.mode(WIFI_STA);
@@ -227,7 +232,7 @@ void connectWifi() {
   }
 }
 
-// A failed post is not buffered: the next cycle sends fresh data.
+// Pengiriman yang gagal tidak ditampung: siklus berikutnya mengirim data terbaru.
 void postReading(const Reading &reading) {
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("POST skipped: Wi-Fi is not connected");
